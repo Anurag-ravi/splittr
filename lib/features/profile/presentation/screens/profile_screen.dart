@@ -5,7 +5,6 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:splittr/core/providers/current_user_provider.dart';
 import 'package:splittr/core/providers/theme_provider.dart';
-import 'package:splittr/core/theme/app_colors.dart';
 import 'package:splittr/core/utils/haptics.dart';
 import 'package:splittr/core/widgets/profile_image.dart';
 import 'package:splittr/features/auth/presentation/screens/login_screen.dart';
@@ -54,16 +53,16 @@ class ProfileScreen extends ConsumerWidget {
             child: Container(
               padding: const EdgeInsets.all(15),
               decoration: BoxDecoration(
-                color: colorScheme.surface.withOpacity(
+                color: colorScheme.surface.withValues(alpha: 
                   theme.brightness == Brightness.dark ? 0.92 : 0.98,
                 ),
                 borderRadius: BorderRadius.circular(32),
                 border: Border.all(
-                  color: colorScheme.primary.withOpacity(0.10),
+                  color: colorScheme.primary.withValues(alpha: 0.10),
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(
+                    color: Colors.black.withValues(alpha: 
                       theme.brightness == Brightness.dark ? 0.16 : 0.04,
                     ),
                     blurRadius: 24,
@@ -76,7 +75,7 @@ class ProfileScreen extends ConsumerWidget {
                   Container(
                     width: 82,
                     height: 82,
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       shape: BoxShape.circle,
                       color: Colors.transparent,
                     ),
@@ -120,7 +119,7 @@ class ProfileScreen extends ConsumerWidget {
                                 width: 40,
                                 height: 40,
                                 decoration: BoxDecoration(
-                                  color: colorScheme.primary.withOpacity(0.10),
+                                  color: colorScheme.primary.withValues(alpha: 0.10),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Icon(
@@ -136,7 +135,7 @@ class ProfileScreen extends ConsumerWidget {
                           user.email,
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.textTheme.bodySmall?.color
-                                ?.withOpacity(0.68),
+                                ?.withValues(alpha: 0.68),
                           ),
                         ),
                       ],
@@ -228,12 +227,12 @@ class ProfileScreen extends ConsumerWidget {
             child: Container(
               height: 72,
               decoration: BoxDecoration(
-                color: colorScheme.error.withOpacity(
+                color: colorScheme.error.withValues(alpha: 
                   theme.brightness == Brightness.dark ? 0.12 : 0.08,
                 ),
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: colorScheme.error.withOpacity(
+                  color: colorScheme.error.withValues(alpha: 
                     0.12,
                   ),
                 ),
@@ -262,7 +261,7 @@ class ProfileScreen extends ConsumerWidget {
             child: Text(
               'Made with ❤️ by Anurag',
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.textTheme.bodyMedium?.color?.withOpacity(0.68),
+                color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.68),
               ),
             ),
           ),
@@ -271,7 +270,7 @@ class ProfileScreen extends ConsumerWidget {
             child: Text(
               'Build ${const String.fromEnvironment('TAG')}',
               style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.textTheme.bodySmall?.color?.withOpacity(0.50),
+                color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.50),
               ),
             ),
           ),
@@ -477,12 +476,12 @@ class _OptionTile extends StatelessWidget {
           horizontal: 18,
         ),
         decoration: BoxDecoration(
-          color: colorScheme.surface.withOpacity(
+          color: colorScheme.surface.withValues(alpha: 
             theme.brightness == Brightness.dark ? 0.92 : 0.98,
           ),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: colorScheme.primary.withOpacity(
+            color: colorScheme.primary.withValues(alpha: 
               0.08,
             ),
           ),
@@ -493,7 +492,7 @@ class _OptionTile extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: colorScheme.primary.withOpacity(0.10),
+                color: colorScheme.primary.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(
@@ -519,7 +518,7 @@ class _OptionTile extends StatelessWidget {
                       subtitle!,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color:
-                            theme.textTheme.bodySmall?.color?.withOpacity(0.6),
+                            theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
                       ),
                     ),
                   ],
@@ -528,7 +527,7 @@ class _OptionTile extends StatelessWidget {
             ),
             Icon(
               Icons.chevron_right_rounded,
-              color: theme.textTheme.bodyMedium?.color?.withOpacity(0.5),
+              color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.5),
             ),
           ],
         ),
@@ -563,7 +562,7 @@ class _ThemeTile extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: selected
-              ? colorScheme.primary.withOpacity(0.10)
+              ? colorScheme.primary.withValues(alpha: 0.10)
               : colorScheme.surface,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(

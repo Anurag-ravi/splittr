@@ -69,7 +69,7 @@ class ChoosePaymentForScreen extends StatelessWidget {
                           '${fromUser.name} paid whom?',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.textTheme.bodyMedium?.color
-                                ?.withOpacity(0.68),
+                                ?.withValues(alpha: 0.68),
                           ),
                         ),
                       ],
@@ -139,15 +139,15 @@ class ChoosePaymentForScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(
                               28,
                             ),
-                            color: colorScheme.surface.withOpacity(
+                            color: colorScheme.surface.withValues(alpha: 
                               theme.brightness == Brightness.dark ? 0.92 : 0.97,
                             ),
                             border: Border.all(
                               color: isSelf
-                                  ? colorScheme.outline.withOpacity(
+                                  ? colorScheme.outline.withValues(alpha: 
                                       0.10,
                                     )
-                                  : colorScheme.primary.withOpacity(
+                                  : colorScheme.primary.withValues(alpha: 
                                       0.10,
                                     ),
                             ),
@@ -155,7 +155,7 @@ class ChoosePaymentForScreen extends StatelessWidget {
                               BoxShadow(
                                 color: isSelf
                                     ? Colors.transparent
-                                    : colorScheme.primary.withOpacity(
+                                    : colorScheme.primary.withValues(alpha: 
                                         theme.brightness == Brightness.dark
                                             ? 0.10
                                             : 0.04,
@@ -219,7 +219,7 @@ class ChoosePaymentForScreen extends StatelessWidget {
                                         color: isSelf
                                             ? AppColors.textMuted
                                             : theme.textTheme.bodyMedium?.color
-                                                ?.withOpacity(
+                                                ?.withValues(alpha: 
                                                 0.66,
                                               ),
                                       ),
@@ -239,7 +239,7 @@ class ChoosePaymentForScreen extends StatelessWidget {
                                 size: 18,
                                 color: isSelf
                                     ? AppColors.textMuted
-                                    : colorScheme.onSurface.withOpacity(
+                                    : colorScheme.onSurface.withValues(alpha: 
                                         0.5,
                                       ),
                               ),
@@ -286,12 +286,12 @@ class ChoosePaymentForScreen extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(0.08),
+                color: colorScheme.primary.withValues(alpha: 0.08),
               ),
             ),
             child: Icon(

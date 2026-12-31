@@ -1,6 +1,5 @@
 // trip_screen.dart
 
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -201,14 +200,14 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                         color:
                             summary.free && theme.brightness == Brightness.light
                                 ? null
-                                : textColor.withOpacity(
+                                : textColor.withValues(alpha: 
                                     0.10,
                                   ),
                         borderRadius: BorderRadius.circular(
                           20,
                         ),
                         border: Border.all(
-                          color: textColor.withOpacity(
+                          color: textColor.withValues(alpha: 
                             0.14,
                           ),
                         ),
@@ -238,7 +237,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.28,
                 ),
                 blurRadius: 32,
@@ -429,13 +428,13 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                         final snack = await ExcelExportService.export(
                             trip, summary.tripUserMap, context);
 
+                        if (!mounted || !context.mounted) {
+                          return;
+                        }
+
                         setState(() {
                           _exporting = false;
                         });
-
-                        if (!mounted) {
-                          return;
-                        }
 
                         ScaffoldMessenger.of(
                           context,
@@ -479,7 +478,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                           Icon(
                             Icons.receipt_long_rounded,
                             size: 70,
-                            color: colorScheme.primary.withOpacity(
+                            color: colorScheme.primary.withValues(alpha: 
                               0.32,
                             ),
                           ),
@@ -496,7 +495,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                             textAlign: TextAlign.center,
                             style: theme.textTheme.bodyLarge?.copyWith(
                               color: theme.textTheme.bodyMedium?.color
-                                  ?.withOpacity(
+                                  ?.withValues(alpha: 
                                 0.62,
                               ),
                             ),
@@ -524,7 +523,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
                         txn.month,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                          color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                             0.62,
                           ),
                         ),
@@ -628,14 +627,14 @@ class _TripScreenState extends ConsumerState<TripScreen> {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: colorScheme.surface.withOpacity(
+          color: colorScheme.surface.withValues(alpha: 
             0.78,
           ),
           borderRadius: BorderRadius.circular(
             12,
           ),
           border: Border.all(
-            color: colorScheme.primary.withOpacity(
+            color: colorScheme.primary.withValues(alpha: 
               0.08,
             ),
           ),
@@ -678,7 +677,7 @@ class _TripScreenState extends ConsumerState<TripScreen> {
             border: Border.all(
               color: selected
                   ? Colors.transparent
-                  : colorScheme.primary.withOpacity(
+                  : colorScheme.primary.withValues(alpha: 
                       0.08,
                     ),
             ),
@@ -760,20 +759,20 @@ class _TripScreenState extends ConsumerState<TripScreen> {
           10,
         ),
         decoration: BoxDecoration(
-          color: colorScheme.surface.withOpacity(
+          color: colorScheme.surface.withValues(alpha: 
             0.92,
           ),
           borderRadius: BorderRadius.circular(
             20,
           ),
           border: Border.all(
-            color: colorScheme.primary.withOpacity(
+            color: colorScheme.primary.withValues(alpha: 
               0.10,
             ),
           ),
           boxShadow: [
             BoxShadow(
-              color: colorScheme.onSurface.withOpacity(
+              color: colorScheme.onSurface.withValues(alpha: 
                 0.08,
               ),
               blurRadius: 26,
@@ -812,9 +811,9 @@ class _TripScreenState extends ConsumerState<TripScreen> {
               children: [
                 const SizedBox(height: 7),
                 Text(
-                  txn.date.day.toString() + " " + _months[txn.date.month - 1],
+                  "${txn.date.day} ${_months[txn.date.month - 1]}",
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.textTheme.bodySmall?.color?.withOpacity(
+                    color: theme.textTheme.bodySmall?.color?.withValues(alpha: 
                       0.58,
                     ),
                   ),
@@ -932,20 +931,20 @@ class _TripScreenState extends ConsumerState<TripScreen> {
           10,
         ),
         decoration: BoxDecoration(
-          color: colorScheme.surface.withOpacity(
+          color: colorScheme.surface.withValues(alpha: 
             0.92,
           ),
           borderRadius: BorderRadius.circular(
             20,
           ),
           border: Border.all(
-            color: textColor.withOpacity(
+            color: textColor.withValues(alpha: 
               0.10,
             ),
           ),
           boxShadow: [
             BoxShadow(
-              color: textColor.withOpacity(
+              color: textColor.withValues(alpha: 
                 0.08,
               ),
               blurRadius: 26,
@@ -989,9 +988,9 @@ class _TripScreenState extends ConsumerState<TripScreen> {
               children: [
                 const SizedBox(height: 7),
                 Text(
-                  txn.date.day.toString() + " " + _months[txn.date.month - 1],
+                  "${txn.date.day} ${_months[txn.date.month - 1]}",
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.textTheme.bodySmall?.color?.withOpacity(
+                    color: theme.textTheme.bodySmall?.color?.withValues(alpha: 
                       0.58,
                     ),
                   ),

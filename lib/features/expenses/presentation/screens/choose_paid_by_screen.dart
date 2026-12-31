@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:splittr/core/theme/app_colors.dart';
 import 'package:splittr/core/utils/haptics.dart';
 import 'package:splittr/core/widgets/profile_image.dart';
 import 'package:splittr/features/expenses/presentation/models/split_ui_models.dart';
@@ -136,7 +135,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                               : 'Split payment among members',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color:
-                                theme.textTheme.bodyMedium?.color?.withOpacity(
+                                theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                               0.68,
                             ),
                           ),
@@ -186,7 +185,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                               end: Alignment.bottomRight,
                               colors: [
                                 colorScheme.primary,
-                                colorScheme.primary.withOpacity(
+                                colorScheme.primary.withValues(alpha: 
                                   0.88,
                                 ),
                               ],
@@ -276,11 +275,11 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                   borderRadius: BorderRadius.circular(
                     24,
                   ),
-                  color: colorScheme.surface.withOpacity(
+                  color: colorScheme.surface.withValues(alpha: 
                     0.72,
                   ),
                   border: Border.all(
-                    color: colorScheme.primary.withOpacity(
+                    color: colorScheme.primary.withValues(alpha: 
                       0.08,
                     ),
                   ),
@@ -295,7 +294,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                             'Paid',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.textTheme.bodyMedium?.color
-                                  ?.withOpacity(
+                                  ?.withValues(alpha: 
                                 0.66,
                               ),
                             ),
@@ -316,7 +315,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                     Container(
                       width: 1,
                       height: 44,
-                      color: colorScheme.outline.withOpacity(
+                      color: colorScheme.outline.withValues(alpha: 
                         0.12,
                       ),
                     ),
@@ -330,7 +329,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                                 : 'Exceeded',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.textTheme.bodyMedium?.color
-                                  ?.withOpacity(
+                                  ?.withValues(alpha: 
                                 0.66,
                               ),
                             ),
@@ -407,15 +406,15 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                 borderRadius: BorderRadius.circular(
                   28,
                 ),
-                color: colorScheme.surface.withOpacity(
+                color: colorScheme.surface.withValues(alpha: 
                   theme.brightness == Brightness.dark ? 0.92 : 0.97,
                 ),
                 border: Border.all(
                   color: selected
-                      ? colorScheme.primary.withOpacity(
+                      ? colorScheme.primary.withValues(alpha: 
                           0.18,
                         )
-                      : colorScheme.outline.withOpacity(
+                      : colorScheme.outline.withValues(alpha: 
                           0.08,
                         ),
                 ),
@@ -424,7 +423,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                 children: [
                   // PROFILE
 
-                  Container(
+                  SizedBox(
                     width: 64,
                     height: 64,
                     child: ProfileImage(
@@ -457,7 +456,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                             color: selected
                                 ? colorScheme.primary
                                 : theme.textTheme.bodyMedium?.color
-                                    ?.withOpacity(
+                                    ?.withValues(alpha: 
                                     0.64,
                                   ),
                           ),
@@ -479,7 +478,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                       border: Border.all(
                         color: selected
                             ? colorScheme.primary
-                            : colorScheme.outline.withOpacity(
+                            : colorScheme.outline.withValues(alpha: 
                                 0.22,
                               ),
                       ),
@@ -534,11 +533,11 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
               borderRadius: BorderRadius.circular(
                 28,
               ),
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 theme.brightness == Brightness.dark ? 0.92 : 0.97,
               ),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),
@@ -547,7 +546,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
               children: [
                 // PROFILE
 
-                Container(
+                SizedBox(
                   width: 64,
                   height: 64,
                   child: ProfileImage(
@@ -577,7 +576,7 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                       Text(
                         'Enter contribution',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                          color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                             0.64,
                           ),
                         ),
@@ -603,11 +602,11 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
                       borderRadius: BorderRadius.circular(
                         18,
                       ),
-                      color: colorScheme.surface.withOpacity(
+                      color: colorScheme.surface.withValues(alpha: 
                         0.72,
                       ),
                       border: Border.all(
-                        color: colorScheme.primary.withOpacity(
+                        color: colorScheme.primary.withValues(alpha: 
                           0.08,
                         ),
                       ),
@@ -708,12 +707,12 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
             18,
           ),
           color: selected
-              ? colorScheme.primary.withOpacity(0.12)
-              : colorScheme.surface.withOpacity(0.72),
+              ? colorScheme.primary.withValues(alpha: 0.12)
+              : colorScheme.surface.withValues(alpha: 0.72),
           border: Border.all(
             color: selected
-                ? colorScheme.primary.withOpacity(0.24)
-                : colorScheme.outline.withOpacity(0.08),
+                ? colorScheme.primary.withValues(alpha: 0.24)
+                : colorScheme.outline.withValues(alpha: 0.08),
           ),
         ),
         child: Center(
@@ -757,14 +756,14 @@ class _ChoosePaidByScreenState extends State<ChoosePaidByScreen> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(
                 16,
               ),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),

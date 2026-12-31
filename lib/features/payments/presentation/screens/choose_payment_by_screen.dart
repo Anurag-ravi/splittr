@@ -63,7 +63,7 @@ class ChoosePaymentByScreen extends StatelessWidget {
                           'Choose who paid',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.textTheme.bodyMedium?.color
-                                ?.withOpacity(0.68),
+                                ?.withValues(alpha: 0.68),
                           ),
                         ),
                       ],
@@ -121,15 +121,15 @@ class ChoosePaymentByScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(28),
-                          color: colorScheme.surface.withOpacity(
+                          color: colorScheme.surface.withValues(alpha: 
                             theme.brightness == Brightness.dark ? 0.92 : 0.97,
                           ),
                           border: Border.all(
-                            color: colorScheme.primary.withOpacity(0.10),
+                            color: colorScheme.primary.withValues(alpha: 0.10),
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: colorScheme.primary.withOpacity(
+                              color: colorScheme.primary.withValues(alpha: 
                                 theme.brightness == Brightness.dark
                                     ? 0.10
                                     : 0.04,
@@ -181,7 +181,7 @@ class ChoosePaymentByScreen extends StatelessWidget {
                             Icon(
                               Icons.arrow_forward_ios_rounded,
                               size: 18,
-                              color: colorScheme.onSurface.withOpacity(0.5),
+                              color: colorScheme.onSurface.withValues(alpha: 0.5),
                             ),
                           ],
                         ),
@@ -225,12 +225,12 @@ class ChoosePaymentByScreen extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(0.08),
+                color: colorScheme.primary.withValues(alpha: 0.08),
               ),
             ),
             child: Icon(

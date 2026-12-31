@@ -1,6 +1,4 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:splittr/core/theme/app_colors.dart';
 
 class ProfileImage extends StatelessWidget {
   final String id;
@@ -26,9 +24,9 @@ class ProfileImage extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: baseColor.withOpacity(0.1),
+        color: baseColor.withValues(alpha: 0.1),
         border: Border.all(
-          color: baseColor.withOpacity(0.28),
+          color: baseColor.withValues(alpha: 0.28),
           width: 1.2,
         ),
       ),

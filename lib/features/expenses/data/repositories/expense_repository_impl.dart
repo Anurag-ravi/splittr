@@ -31,7 +31,7 @@ class ExpenseRepositoryImpl implements IExpenseRepository {
         splitType: splitType.name,
         paidBy: paidBy.map(SplitEntryModel.fromEntity).toList(),
         paidFor: paidFor.map(SplitEntryModel.fromEntity).toList(),
-        created: '${created.toIso8601String()}',
+        created: created.toIso8601String(),
       );
       return ok(model.toEntity());
     } on ServerException catch (e) {
@@ -65,7 +65,7 @@ class ExpenseRepositoryImpl implements IExpenseRepository {
         splitType: splitType.name,
         paidBy: paidBy.map(SplitEntryModel.fromEntity).toList(),
         paidFor: paidFor.map(SplitEntryModel.fromEntity).toList(),
-        created: '${created.toIso8601String()}',
+        created: created.toIso8601String(),
       );
       return ok(model.toEntity());
     } on ServerException catch (e) {

@@ -219,17 +219,17 @@ class _BalancesScreenState extends State<BalancesScreen> {
                             ),
 
                             // GLASS
-                            color: colorScheme.surface.withOpacity(
+                            color: colorScheme.surface.withValues(alpha: 
                               theme.brightness == Brightness.dark ? 0.90 : 0.96,
                             ),
 
                             border: Border.all(
                               color: item.isSettled
-                                  ? colorScheme.primary.withOpacity(0.12)
+                                  ? colorScheme.primary.withValues(alpha: 0.12)
                                   : (item.isPositive
                                           ? colorScheme.primary
                                           : AppColors.amber)
-                                      .withOpacity(0.12),
+                                      .withValues(alpha: 0.12),
                             ),
 
                             boxShadow: [
@@ -237,7 +237,7 @@ class _BalancesScreenState extends State<BalancesScreen> {
                                 color: (item.isPositive
                                         ? colorScheme.primary
                                         : AppColors.amber)
-                                    .withOpacity(
+                                    .withValues(alpha: 
                                   theme.brightness == Brightness.dark
                                       ? 0.10
                                       : 0.04,
@@ -331,7 +331,7 @@ class _BalancesScreenState extends State<BalancesScreen> {
                                           decoration: BoxDecoration(
                                             shape: BoxShape.circle,
                                             color: colorScheme.primary
-                                                .withOpacity(0.12),
+                                                .withValues(alpha: 0.12),
                                           ),
                                           child: Icon(
                                             Icons.check_rounded,
@@ -348,7 +348,7 @@ class _BalancesScreenState extends State<BalancesScreen> {
                                             Icons.keyboard_arrow_down_rounded,
                                             size: 28,
                                             color: colorScheme.onSurface
-                                                .withOpacity(0.72),
+                                                .withValues(alpha: 0.72),
                                           ),
                                         ),
                                 ],
@@ -407,12 +407,12 @@ class _BalancesScreenState extends State<BalancesScreen> {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(22),
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.55,
               ),
               border: Border.all(
                 color: (item.isPositive ? colorScheme.primary : AppColors.amber)
-                    .withOpacity(0.08),
+                    .withValues(alpha: 0.08),
               ),
             ),
             child: Row(
@@ -468,7 +468,7 @@ class _BalancesScreenState extends State<BalancesScreen> {
                         'to ${widget.tripUserMap[item.to]?.name ?? ''}',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.textTheme.bodyMedium?.color
-                              ?.withOpacity(0.68),
+                              ?.withValues(alpha: 0.68),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -521,7 +521,7 @@ class _BalancesScreenState extends State<BalancesScreen> {
                           end: Alignment.bottomRight,
                           colors: [
                             colorScheme.primary,
-                            colorScheme.primary.withOpacity(0.88),
+                            colorScheme.primary.withValues(alpha: 0.88),
                           ],
                         ),
                       ),
@@ -573,12 +573,12 @@ class _BalancesScreenState extends State<BalancesScreen> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),

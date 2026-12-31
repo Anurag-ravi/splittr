@@ -33,7 +33,7 @@ class AuthRemoteDatasource implements IAuthRemoteDatasource {
     final token = data['token'] as String?;
     if (isNew) {
       return (
-        user: UserModel(
+        user: const UserModel(
           id: '',
           name: '',
           email: '',

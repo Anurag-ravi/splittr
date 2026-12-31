@@ -203,7 +203,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                         ),
                       );
 
-                      if (!mounted) return;
+                      if (!context.mounted) return;
 
                       if (res == true) {
                         Navigator.pop(context, true);
@@ -245,17 +245,17 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                           borderRadius: BorderRadius.circular(
                             30,
                           ),
-                          color: colorScheme.surface.withOpacity(
+                          color: colorScheme.surface.withValues(alpha: 
                             theme.brightness == Brightness.dark ? 0.92 : 0.97,
                           ),
                           border: Border.all(
-                            color: colorScheme.primary.withOpacity(
+                            color: colorScheme.primary.withValues(alpha: 
                               0.10,
                             ),
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: colorScheme.primary.withOpacity(
+                              color: colorScheme.primary.withValues(alpha: 
                                 0.10,
                               ),
                               blurRadius: 32,
@@ -277,16 +277,16 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                   colors: [
-                                    colorScheme.primary.withOpacity(
+                                    colorScheme.primary.withValues(alpha: 
                                       0.20,
                                     ),
-                                    colorScheme.primary.withOpacity(
+                                    colorScheme.primary.withValues(alpha: 
                                       0.05,
                                     ),
                                   ],
                                 ),
                                 border: Border.all(
-                                  color: colorScheme.primary.withOpacity(
+                                  color: colorScheme.primary.withValues(alpha: 
                                     0.14,
                                   ),
                                 ),
@@ -325,7 +325,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                                 borderRadius: BorderRadius.circular(
                                   16,
                                 ),
-                                color: colorScheme.primary.withOpacity(
+                                color: colorScheme.primary.withValues(alpha: 
                                   0.08,
                                 ),
                               ),
@@ -333,7 +333,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                                 _dateStr(),
                                 style: theme.textTheme.bodyMedium?.copyWith(
                                   color: theme.textTheme.bodyMedium?.color
-                                      ?.withOpacity(0.72),
+                                      ?.withValues(alpha: 0.72),
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -355,14 +355,14 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                           'Activity',
                           style: theme.textTheme.titleSmall?.copyWith(
                             color: theme.textTheme.bodyMedium?.color
-                                ?.withOpacity(0.68),
+                                ?.withValues(alpha: 0.68),
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Divider(
-                            color: colorScheme.outline.withOpacity(
+                            color: colorScheme.outline.withValues(alpha: 
                               0.16,
                             ),
                           ),
@@ -381,11 +381,11 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(24),
-                          color: colorScheme.surface.withOpacity(
+                          color: colorScheme.surface.withValues(alpha: 
                             0.72,
                           ),
                           border: Border.all(
-                            color: colorScheme.primary.withOpacity(
+                            color: colorScheme.primary.withValues(alpha: 
                               0.06,
                             ),
                           ),
@@ -395,7 +395,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                             Icon(
                               Icons.chat_bubble_outline_rounded,
                               size: 34,
-                              color: colorScheme.primary.withOpacity(
+                              color: colorScheme.primary.withValues(alpha: 
                                 0.7,
                               ),
                             ),
@@ -412,7 +412,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                               textAlign: TextAlign.center,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: theme.textTheme.bodyMedium?.color
-                                    ?.withOpacity(0.68),
+                                    ?.withValues(alpha: 0.68),
                                 height: 1.5,
                               ),
                             ),
@@ -483,12 +483,12 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
               child: Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: colorScheme.surface.withOpacity(
+                  color: colorScheme.surface.withValues(alpha: 
                     0.96,
                   ),
                   borderRadius: BorderRadius.circular(30),
                   border: Border.all(
-                    color: colorScheme.error.withOpacity(
+                    color: colorScheme.error.withValues(alpha: 
                       0.10,
                     ),
                   ),
@@ -501,7 +501,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                       height: 74,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: colorScheme.error.withOpacity(
+                        color: colorScheme.error.withValues(alpha: 
                           0.10,
                         ),
                       ),
@@ -524,7 +524,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.textTheme.bodyMedium?.color
-                            ?.withOpacity(0.68),
+                            ?.withValues(alpha: 0.68),
                         height: 1.5,
                       ),
                     ),
@@ -579,7 +579,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         widget.payment.trip,
       );
 
-      if (!mounted) return;
+      if (!context.mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -594,7 +594,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         true,
       );
     } catch (e) {
-      if (!mounted) return;
+      if (!context.mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -627,12 +627,12 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
         20,
       ),
       decoration: BoxDecoration(
-        color: colorScheme.surface.withOpacity(
+        color: colorScheme.surface.withValues(alpha: 
           0.94,
         ),
         border: Border(
           top: BorderSide(
-            color: colorScheme.primary.withOpacity(
+            color: colorScheme.primary.withValues(alpha: 
               0.08,
             ),
           ),
@@ -644,11 +644,11 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(22),
-                color: colorScheme.surface.withOpacity(
+                color: colorScheme.surface.withValues(alpha: 
                   0.72,
                 ),
                 border: Border.all(
-                  color: colorScheme.primary.withOpacity(
+                  color: colorScheme.primary.withValues(alpha: 
                     0.06,
                   ),
                 ),
@@ -661,7 +661,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                 decoration: InputDecoration(
                   hintText: 'Add a comment...',
                   hintStyle: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.textTheme.bodyMedium?.color?.withOpacity(0.42),
+                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.42),
                   ),
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(
@@ -708,7 +708,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
                           end: Alignment.bottomRight,
                           colors: [
                             colorScheme.primary,
-                            colorScheme.primary.withOpacity(
+                            colorScheme.primary.withValues(alpha: 
                               0.88,
                             ),
                           ],
@@ -782,14 +782,14 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(
                 16,
               ),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),

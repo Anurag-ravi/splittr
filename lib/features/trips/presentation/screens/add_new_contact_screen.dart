@@ -5,7 +5,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:splittr/core/network/http_client.dart';
 import 'package:splittr/core/storage/hive_boxes.dart';
-import 'package:splittr/core/theme/app_colors.dart';
 import 'package:splittr/core/utils/haptics.dart';
 import 'package:splittr/core/utils/validators.dart';
 import 'package:splittr/features/trips/data/models/trip_member_model.dart';
@@ -124,18 +123,18 @@ class _AddNewContactScreenState extends State<AddNewContactScreen> {
       labelText: label,
       errorText: valid ? null : error,
       filled: true,
-      fillColor: colorScheme.surface.withOpacity(0.88),
+      fillColor: colorScheme.surface.withValues(alpha: 0.88),
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 16,
         vertical: 16,
       ),
       labelStyle: TextStyle(
-        color: theme.textTheme.bodyMedium?.color?.withOpacity(0.55),
+        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.55),
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(20),
         borderSide: BorderSide(
-          color: colorScheme.primary.withOpacity(
+          color: colorScheme.primary.withValues(alpha: 
             0.05,
           ),
         ),
@@ -143,7 +142,7 @@ class _AddNewContactScreenState extends State<AddNewContactScreen> {
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(20),
         borderSide: BorderSide(
-          color: colorScheme.primary.withOpacity(
+          color: colorScheme.primary.withValues(alpha: 
             0.05,
           ),
         ),
@@ -248,9 +247,9 @@ class _AddNewContactScreenState extends State<AddNewContactScreen> {
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(28),
-                      color: colorScheme.surface.withOpacity(0.90),
+                      color: colorScheme.surface.withValues(alpha: 0.90),
                       border: Border.all(
-                        color: colorScheme.primary.withOpacity(0.08),
+                        color: colorScheme.primary.withValues(alpha: 0.08),
                       ),
                     ),
                     child: Column(
@@ -260,7 +259,7 @@ class _AddNewContactScreenState extends State<AddNewContactScreen> {
                           height: 72,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: colorScheme.primary.withOpacity(0.10),
+                            color: colorScheme.primary.withValues(alpha: 0.10),
                           ),
                           child: Icon(
                             Icons.person_add_alt_1_rounded,

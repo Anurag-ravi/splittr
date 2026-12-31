@@ -3,14 +3,11 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:splittr/core/theme/app_colors.dart';
 import 'package:splittr/core/utils/haptics.dart';
 import 'package:splittr/core/widgets/profile_image.dart';
 import 'package:splittr/features/trips/data/models/trip_model.dart';
-import 'package:splittr/features/trips/presentation/controllers/trip_controller.dart';
 import 'package:splittr/features/trips/presentation/providers/trip_providers.dart';
 
 class TripSettingsScreen extends ConsumerStatefulWidget {
@@ -73,10 +70,10 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                       width: 50,
                       height: 50,
                       decoration: BoxDecoration(
-                        color: colorScheme.surface.withOpacity(0.82),
+                        color: colorScheme.surface.withValues(alpha: 0.82),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color: colorScheme.primary.withOpacity(0.08),
+                          color: colorScheme.primary.withValues(alpha: 0.08),
                         ),
                       ),
                       child: const Icon(
@@ -130,11 +127,11 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(28),
                             border: Border.all(
-                              color: colorScheme.primary.withOpacity(0.08),
+                              color: colorScheme.primary.withValues(alpha: 0.08),
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: colorScheme.primary.withOpacity(0.05),
+                                color: colorScheme.primary.withValues(alpha: 0.05),
                                 blurRadius: 26,
                                 spreadRadius: -10,
                               ),
@@ -151,18 +148,18 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                                     begin: Alignment.topLeft,
                                     end: Alignment.bottomRight,
                                     colors: [
-                                      colorScheme.primary.withOpacity(0.20),
-                                      colorScheme.primary.withOpacity(0.05),
+                                      colorScheme.primary.withValues(alpha: 0.20),
+                                      colorScheme.primary.withValues(alpha: 0.05),
                                     ],
                                   ),
                                   border: Border.all(
                                     color:
-                                        colorScheme.primary.withOpacity(0.16),
+                                        colorScheme.primary.withValues(alpha: 0.16),
                                   ),
                                   boxShadow: [
                                     BoxShadow(
                                       color:
-                                          colorScheme.primary.withOpacity(0.14),
+                                          colorScheme.primary.withValues(alpha: 0.14),
                                       blurRadius: 18,
                                       spreadRadius: -2,
                                     ),
@@ -196,7 +193,7 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                                       style:
                                           theme.textTheme.bodyMedium?.copyWith(
                                         color: theme.textTheme.bodyMedium?.color
-                                            ?.withOpacity(0.62),
+                                            ?.withValues(alpha: 0.62),
                                         fontWeight: FontWeight.w500,
                                       ),
                                     ),
@@ -210,7 +207,7 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                                   height: 50,
                                   decoration: BoxDecoration(
                                     color:
-                                        colorScheme.primary.withOpacity(0.12),
+                                        colorScheme.primary.withValues(alpha: 0.12),
                                     borderRadius: BorderRadius.circular(18),
                                   ),
                                   child: Icon(
@@ -376,14 +373,14 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
         ),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: colorScheme.surface.withOpacity(0.92),
+          color: colorScheme.surface.withValues(alpha: 0.92),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: colorScheme.primary.withOpacity(0.08),
+            color: colorScheme.primary.withValues(alpha: 0.08),
           ),
           boxShadow: [
             BoxShadow(
-              color: colorScheme.primary.withOpacity(0.04),
+              color: colorScheme.primary.withValues(alpha: 0.04),
               blurRadius: 22,
               spreadRadius: -10,
             ),
@@ -396,7 +393,7 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
               height: 54,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(18),
-                color: colorScheme.primary.withOpacity(0.10),
+                color: colorScheme.primary.withValues(alpha: 0.10),
               ),
               child: Icon(
                 icon,
@@ -421,7 +418,7 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                       subtitle,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color:
-                            theme.textTheme.bodySmall?.color?.withOpacity(0.60),
+                            theme.textTheme.bodySmall?.color?.withValues(alpha: 0.60),
                       ),
                     ),
                   ],
@@ -430,7 +427,7 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
             ),
             Icon(
               Icons.chevron_right_rounded,
-              color: theme.textTheme.bodySmall?.color?.withOpacity(0.38),
+              color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.38),
             ),
           ],
         ),
@@ -461,10 +458,10 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: colorScheme.surface.withOpacity(0.92),
+        color: colorScheme.surface.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: colorScheme.primary.withOpacity(0.05),
+          color: colorScheme.primary.withValues(alpha: 0.05),
         ),
       ),
       child: Row(
@@ -496,7 +493,7 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                 vertical: 6,
               ),
               decoration: BoxDecoration(
-                color: colorScheme.primary.withOpacity(0.12),
+                color: colorScheme.primary.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -539,9 +536,9 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
-            color: Colors.red.withOpacity(0.06),
+            color: Colors.red.withValues(alpha: 0.06),
             border: Border.all(
-              color: Colors.red.withOpacity(0.12),
+              color: Colors.red.withValues(alpha: 0.12),
             ),
           ),
           child: Row(
@@ -552,7 +549,7 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                 height: 54,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(18),
-                  color: Colors.red.withOpacity(0.10),
+                  color: Colors.red.withValues(alpha: 0.10),
                 ),
                 child: Icon(
                   icon,
@@ -576,7 +573,7 @@ class _TripSettingsScreenState extends ConsumerState<TripSettingsScreen> {
                       subtitle,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.textTheme.bodyMedium?.color
-                            ?.withOpacity(0.60),
+                            ?.withValues(alpha: 0.60),
                         height: 1.35,
                       ),
                     ),

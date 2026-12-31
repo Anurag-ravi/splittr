@@ -141,7 +141,7 @@ class _CompleteSignUpScreenState extends ConsumerState<CompleteSignUpScreen> {
         ),
       ),
       labelStyle: theme.textTheme.bodyMedium?.copyWith(
-        color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
       ),
     );
   }
@@ -207,7 +207,7 @@ class _CompleteSignUpScreenState extends ConsumerState<CompleteSignUpScreen> {
                 widget.email,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyLarge?.copyWith(
-                  color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                  color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                 ),
               ),
 

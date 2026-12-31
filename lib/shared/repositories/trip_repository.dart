@@ -36,8 +36,12 @@ class TripRepository {
     for (final local in tripBox.values.toList()) {
       if (!full.any((t) => t.id == local.id)) await tripBox.delete(local.id);
     }
-    for (final s in shorts) await shortBox.put(s.id, s);
-    for (final t in full) await tripBox.put(t.id, t);
+    for (final s in shorts) {
+      await shortBox.put(s.id, s);
+    }
+    for (final t in full) {
+      await tripBox.put(t.id, t);
+    }
 
     return full;
   }

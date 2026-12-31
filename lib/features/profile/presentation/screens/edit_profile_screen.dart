@@ -138,16 +138,16 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               child: Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: colorScheme.surface.withOpacity(
+                  color: colorScheme.surface.withValues(alpha: 
                     theme.brightness == Brightness.dark ? 0.92 : 0.98,
                   ),
                   borderRadius: BorderRadius.circular(34),
                   border: Border.all(
-                    color: colorScheme.primary.withOpacity(0.10),
+                    color: colorScheme.primary.withValues(alpha: 0.10),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(
+                      color: Colors.black.withValues(alpha: 
                         theme.brightness == Brightness.dark ? 0.16 : 0.04,
                       ),
                       blurRadius: 24,
@@ -160,7 +160,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     Container(
                       width: 108,
                       height: 108,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                       ),
                       child: Padding(
@@ -173,7 +173,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       ),
                     ),
                     const SizedBox(height: 28),
-                    _Label(
+                    const _Label(
                       text: 'Name',
                     ),
                     const SizedBox(height: 10),
@@ -188,7 +188,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       },
                     ),
                     const SizedBox(height: 22),
-                    _Label(
+                    const _Label(
                       text: 'Mobile',
                     ),
                     const SizedBox(height: 10),
@@ -197,7 +197,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                         color: colorScheme.surface,
                         borderRadius: BorderRadius.circular(22),
                         border: Border.all(
-                          color: colorScheme.primary.withOpacity(0.08),
+                          color: colorScheme.primary.withValues(alpha: 0.08),
                         ),
                       ),
                       child: IntlPhoneField(
@@ -211,7 +211,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                           hintText: 'Phone number',
                           hintStyle: theme.textTheme.bodyLarge?.copyWith(
                             color: theme.textTheme.bodyLarge?.color
-                                ?.withOpacity(0.42),
+                                ?.withValues(alpha: 0.42),
                           ),
                           border: InputBorder.none,
                           contentPadding: const EdgeInsets.all(18),
@@ -312,7 +312,7 @@ class _Label extends StatelessWidget {
         text,
         style: theme.textTheme.titleSmall?.copyWith(
           fontWeight: FontWeight.w700,
-          color: theme.textTheme.bodyMedium?.color?.withOpacity(0.72),
+          color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.72),
         ),
       ),
     );
@@ -350,7 +350,7 @@ class _InputField extends StatelessWidget {
             border: Border.all(
               color: error != null
                   ? colorScheme.error
-                  : colorScheme.primary.withOpacity(0.08),
+                  : colorScheme.primary.withValues(alpha: 0.08),
             ),
           ),
           child: TextField(
@@ -360,7 +360,7 @@ class _InputField extends StatelessWidget {
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.textTheme.bodyLarge?.color?.withOpacity(0.42),
+                color: theme.textTheme.bodyLarge?.color?.withValues(alpha: 0.42),
               ),
               border: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(
