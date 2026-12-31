@@ -66,8 +66,8 @@ _$TripMemberModelImpl _$$TripMemberModelImplFromJson(
       trip: json['trip'] as String,
       user: json['user'] as String,
       name: json['name'] as String,
-      dp: json['dp'] as String,
-      involved: json['involved'] as bool,
+      dp: json['dp'] as String? ?? '1',
+      involved: json['involved'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$$TripMemberModelImplToJson(

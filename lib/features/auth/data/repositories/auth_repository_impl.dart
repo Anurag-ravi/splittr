@@ -19,46 +19,6 @@ class AuthRepositoryImpl implements IAuthRepository {
   final IAuthLocalDatasource _local;
 
   @override
-  Future<Result<String>> requestOtp(String email) async {
-    try {
-      final hash = await _remote.requestOtp(email);
-      await _local.saveSession(token: '', registeredNow: true, email: email);
-      return ok(hash);
-    } on ServerException catch (e) {
-      return err(AuthFailure(e.message));
-    } on NetworkException {
-      return err(const NetworkFailure());
-    } catch (e) {
-      return err(UnknownFailure(e.toString()));
-    }
-  }
-
-  @override
-  Future<Result<({UserEntity user, bool isNewUser})>> verifyOtp({
-    required String email,
-    required String otp,
-    required String hash,
-  }) async {
-    try {
-      final result =
-          await _remote.verifyOtp(email: email, otp: otp, hash: hash);
-      await _local.saveSession(
-        token: result.token ?? '',
-        registeredNow: result.isNewUser,
-        email: email,
-      );
-      if (!result.isNewUser) await _local.saveUser(result.user);
-      return ok((user: result.user.toEntity(), isNewUser: result.isNewUser));
-    } on ServerException catch (e) {
-      return err(AuthFailure(e.message));
-    } on NetworkException {
-      return err(const NetworkFailure());
-    } catch (e) {
-      return err(UnknownFailure(e.toString()));
-    }
-  }
-
-  @override
   Future<Result<({UserEntity user, bool isNewUser})>> oauthLogin(
       String firebaseToken) async {
     try {
@@ -72,6 +32,8 @@ class AuthRepositoryImpl implements IAuthRepository {
       return ok((user: result.user.toEntity(), isNewUser: result.isNewUser));
     } on ServerException catch (e) {
       return err(AuthFailure(e.message));
+    } on UnauthorizedException catch (e) {
+      return err(AuthFailure(e.message));
     } on NetworkException {
       return err(const NetworkFailure());
     } catch (e) {
@@ -84,14 +46,12 @@ class AuthRepositoryImpl implements IAuthRepository {
     required String name,
     required String countryCode,
     required String phone,
-    required String upiId,
   }) async {
     try {
       final user = await _remote.register(
-          name: name, countryCode: countryCode, phone: phone, upiId: upiId);
+          name: name, countryCode: countryCode, phone: phone);
       await _local.saveUser(user);
-      await _local.saveSession(
-          token: '', registeredNow: false, email: user.email);
+      await _local.markRegistered(email: user.email);
       return ok(user.toEntity());
     } on ServerException catch (e) {
       return err(RegistrationFailure(e.message));
@@ -107,11 +67,10 @@ class AuthRepositoryImpl implements IAuthRepository {
     required String name,
     required String countryCode,
     required String phone,
-    required String upiId,
   }) async {
     try {
       final user = await _remote.updateProfile(
-          name: name, countryCode: countryCode, phone: phone, upiId: upiId);
+          name: name, countryCode: countryCode, phone: phone);
       await _local.saveUser(user);
       return ok(user.toEntity());
     } on ServerException catch (e) {

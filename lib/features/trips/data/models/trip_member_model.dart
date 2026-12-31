@@ -15,8 +15,9 @@ class TripMemberModel with _$TripMemberModel {
     @HiveField(1) required String trip,
     @HiveField(2) required String user,
     @HiveField(3) required String name,
-    @HiveField(4) required String dp,
-    @HiveField(5) required bool involved,
+    // Members created by early versions lack these two fields.
+    @HiveField(4) @Default('1') String dp,
+    @HiveField(5) @Default(true) bool involved,
   }) = _TripMemberModel;
 
   factory TripMemberModel.fromJson(Map<String, dynamic> json) =>

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:splittr/core/constants/app_constants.dart';
 import 'package:splittr/core/network/api_client.dart';
+import 'package:splittr/core/network/session_guard.dart';
 import 'package:splittr/core/providers/shared_preferences_provider.dart';
 
 // ── Features
@@ -15,9 +16,7 @@ import 'package:splittr/features/auth/domain/repositories/auth_repository.dart';
 import 'package:splittr/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:splittr/features/auth/domain/usecases/oauth_login_usecase.dart';
 import 'package:splittr/features/auth/domain/usecases/register_usecase.dart';
-import 'package:splittr/features/auth/domain/usecases/request_otp_usecase.dart';
 import 'package:splittr/features/auth/domain/usecases/update_profile_usecase.dart';
-import 'package:splittr/features/auth/domain/usecases/verify_otp_usecase.dart';
 import 'package:splittr/features/expenses/data/datasources/expense_remote_datasource.dart';
 import 'package:splittr/features/expenses/data/repositories/expense_repository_impl.dart';
 import 'package:splittr/features/expenses/domain/repositories/expense_repository.dart';
@@ -46,6 +45,10 @@ final apiClientProvider = Provider<ApiClient>((ref) {
   return ApiClient(
     baseUrl: prefs.getString(AppConstants.prefKeyUrl) ?? AppConstants.baseUrl,
     tokenProvider: () => prefs.getString(AppConstants.prefKeyToken),
+    onTokenRenewed: (renewed, sentToken) =>
+        SessionGuard.storeRenewedToken(renewed, sentToken: sentToken),
+    onUnauthorized: (rejectedToken) =>
+        SessionGuard.expire(rejectedToken: rejectedToken),
   );
 });
 
@@ -65,10 +68,6 @@ final authRepositoryProvider = Provider<IAuthRepository>((ref) =>
       local: ref.watch(authLocalDatasourceProvider),
     ));
 
-final requestOtpUseCaseProvider =
-    Provider((ref) => RequestOtpUseCase(ref.watch(authRepositoryProvider)));
-final verifyOtpUseCaseProvider =
-    Provider((ref) => VerifyOtpUseCase(ref.watch(authRepositoryProvider)));
 final oauthLoginUseCaseProvider =
     Provider((ref) => OAuthLoginUseCase(ref.watch(authRepositoryProvider)));
 final registerUseCaseProvider =

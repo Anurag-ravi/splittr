@@ -12,14 +12,12 @@ class ProfileNotifier extends AsyncNotifier<ProfileSavedData?> {
     required String name,
     required String countryCode,
     required String phone,
-    required String upiId,
   }) async {
     state = const AsyncLoading();
     final result = await ref.read(updateProfileUseCaseProvider).call(
           name: name,
           countryCode: countryCode,
           phone: phone,
-          upiId: upiId,
         );
     if (result.isFailure) {
       state = AsyncError(result.failure.message, StackTrace.current);

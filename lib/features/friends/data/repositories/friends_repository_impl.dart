@@ -58,7 +58,6 @@ class FriendsRepositoryImpl implements IFriendsRepository {
           email: f.email,
           countryCode: f.countryCode,
           phone: f.phone,
-          upiId: '',
           dp: f.dp,
         ),
       );

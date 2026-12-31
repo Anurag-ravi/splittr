@@ -23,10 +23,8 @@ class CompleteSignUpScreen extends ConsumerStatefulWidget {
 
 class _CompleteSignUpScreenState extends ConsumerState<CompleteSignUpScreen> {
   final _nameController = TextEditingController();
-  final _upiController = TextEditingController();
 
   bool _nameValid = true;
-  bool _upiValid = true;
 
   String _countryCode = '';
   String _number = '';
@@ -34,13 +32,8 @@ class _CompleteSignUpScreenState extends ConsumerState<CompleteSignUpScreen> {
   @override
   void dispose() {
     _nameController.dispose();
-    _upiController.dispose();
     super.dispose();
   }
-
-  bool _isValidUpiId(String id) => RegExp(
-        r'^[a-z0-9.\-]{2,256}@[a-z]{2,64}$',
-      ).hasMatch(id);
 
   void _showSnack(String msg) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -267,28 +260,6 @@ class _CompleteSignUpScreenState extends ConsumerState<CompleteSignUpScreen> {
                 },
               ),
 
-              SizedBox(height: h * 0.01),
-
-              // =========================
-              // UPI
-              // =========================
-
-              TextField(
-                controller: _upiController,
-                cursorColor: colorScheme.primary,
-                onChanged: (_) {
-                  setState(() {
-                    _upiValid = true;
-                  });
-                },
-                style: theme.textTheme.bodyLarge,
-                decoration: _inputDecoration(
-                  context: context,
-                  label: 'UPI ID',
-                  errorText: _upiValid ? null : 'Please enter a valid UPI ID',
-                ),
-              ),
-
               SizedBox(height: h * 0.05),
 
               // =========================
@@ -308,17 +279,11 @@ class _CompleteSignUpScreenState extends ConsumerState<CompleteSignUpScreen> {
 
                           final nameOk = _nameController.text.isNotEmpty;
 
-                          final upiOk = _isValidUpiId(
-                            _upiController.text,
-                          );
-
                           setState(() {
                             _nameValid = nameOk;
-
-                            _upiValid = upiOk;
                           });
 
-                          if (!nameOk || !upiOk) {
+                          if (!nameOk) {
                             return;
                           }
 
@@ -326,7 +291,6 @@ class _CompleteSignUpScreenState extends ConsumerState<CompleteSignUpScreen> {
                             name: _nameController.text,
                             countryCode: _countryCode,
                             phone: _number,
-                            upiId: _upiController.text,
                           );
                         },
                   child: loading

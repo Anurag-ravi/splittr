@@ -5,12 +5,6 @@ sealed class AuthResult {
   const AuthResult();
 }
 
-final class AuthOtpSentResult extends AuthResult {
-  const AuthOtpSentResult({required this.email, required this.hash});
-  final String email;
-  final String hash;
-}
-
 final class AuthNewUserResult extends AuthResult {
   const AuthNewUserResult({required this.email});
   final String email;

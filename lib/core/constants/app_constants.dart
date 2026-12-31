@@ -1,5 +1,5 @@
 abstract final class AppConstants {
-  static const String baseUrl = 'https://splittr-backend.onrender.com';
+  static const String baseUrl = 'https://api-splittr.hustlerdev.com';
 
   static const String prefKeyUrl = 'url';
   static const String prefKeyToken = 'token';

@@ -26,11 +26,7 @@ class EditProfileScreen extends ConsumerStatefulWidget {
 class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   late final TextEditingController _nameController;
 
-  late final TextEditingController _upiController;
-
   bool _nameValid = true;
-
-  bool _upiValid = true;
 
   String _countryCode = '';
 
@@ -42,10 +38,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
     _nameController = TextEditingController(
       text: widget.user.name,
-    );
-
-    _upiController = TextEditingController(
-      text: widget.user.upiId,
     );
 
     _countryCode = widget.user.countryCode;
@@ -95,15 +87,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   void dispose() {
     _nameController.dispose();
 
-    _upiController.dispose();
-
     super.dispose();
-  }
-
-  bool _isValidUpiId(String id) {
-    return RegExp(
-      r'^[a-z0-9.\-]{2,256}@[a-z]{2,64}$',
-    ).hasMatch(id);
   }
 
   void _showSnack(String msg) {
@@ -239,21 +223,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                         },
                       ),
                     ),
-                    const SizedBox(height: 22),
-                    _Label(
-                      text: 'UPI ID',
-                    ),
-                    const SizedBox(height: 10),
-                    _InputField(
-                      controller: _upiController,
-                      hint: 'example@upi',
-                      error: !_upiValid ? 'Please enter valid UPI ID' : null,
-                      onChanged: (_) {
-                        setState(() {
-                          _upiValid = true;
-                        });
-                      },
-                    ),
                     const SizedBox(height: 34),
                     NeonGlow(
                       color: colorScheme.primary,
@@ -271,17 +240,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                                 final nameOk =
                                     _nameController.text.trim().isNotEmpty;
 
-                                final upiOk = _isValidUpiId(
-                                  _upiController.text.trim(),
-                                );
-
                                 setState(() {
                                   _nameValid = nameOk;
-
-                                  _upiValid = upiOk;
                                 });
 
-                                if (!nameOk || !upiOk) {
+                                if (!nameOk) {
                                   return;
                                 }
 
@@ -289,7 +252,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                                   name: _nameController.text.trim(),
                                   countryCode: _countryCode,
                                   phone: _number,
-                                  upiId: _upiController.text.trim(),
                                 );
                               },
                         child: Container(

@@ -14,7 +14,6 @@ final currentUserProvider = StateProvider<UserEntity?>((ref) {
     email: legacy.email,
     countryCode: legacy.countryCode,
     phone: legacy.phone,
-    upiId: legacy.upiId,
     dp: legacy.dp,
   );
 });
