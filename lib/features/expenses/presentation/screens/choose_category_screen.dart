@@ -66,7 +66,7 @@ class ChooseCategoryScreen extends StatelessWidget {
                           'Select expense type',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color:
-                                theme.textTheme.bodyMedium?.color?.withOpacity(
+                                theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                               0.68,
                             ),
                           ),
@@ -124,25 +124,25 @@ class ChooseCategoryScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(
                               28,
                             ),
-                            color: colorScheme.surface.withOpacity(
+                            color: colorScheme.surface.withValues(alpha: 
                               theme.brightness == Brightness.dark ? 0.92 : 0.97,
                             ),
                             border: Border.all(
                               color: selected
-                                  ? colorScheme.primary.withOpacity(
+                                  ? colorScheme.primary.withValues(alpha: 
                                       0.18,
                                     )
-                                  : colorScheme.outline.withOpacity(
+                                  : colorScheme.outline.withValues(alpha: 
                                       0.08,
                                     ),
                             ),
                             boxShadow: [
                               BoxShadow(
                                 color: selected
-                                    ? colorScheme.primary.withOpacity(
+                                    ? colorScheme.primary.withValues(alpha: 
                                         0.10,
                                       )
-                                    : Colors.black.withOpacity(
+                                    : Colors.black.withValues(alpha: 
                                         0.04,
                                       ),
                                 blurRadius: 28,
@@ -174,19 +174,19 @@ class ChooseCategoryScreen extends StatelessWidget {
                                       (selected
                                               ? colorScheme.primary
                                               : colorScheme.primary)
-                                          .withOpacity(
+                                          .withValues(alpha: 
                                         0.18,
                                       ),
                                       (selected
                                               ? colorScheme.primary
                                               : colorScheme.primary)
-                                          .withOpacity(
+                                          .withValues(alpha: 
                                         0.05,
                                       ),
                                     ],
                                   ),
                                   border: Border.all(
-                                    color: colorScheme.primary.withOpacity(
+                                    color: colorScheme.primary.withValues(alpha: 
                                       0.10,
                                     ),
                                   ),
@@ -230,7 +230,7 @@ class ChooseCategoryScreen extends StatelessWidget {
                                         color: selected
                                             ? colorScheme.primary
                                             : theme.textTheme.bodyMedium?.color
-                                                ?.withOpacity(
+                                                ?.withValues(alpha: 
                                                 0.64,
                                               ),
                                         fontWeight: selected
@@ -260,7 +260,7 @@ class ChooseCategoryScreen extends StatelessWidget {
                                   border: Border.all(
                                     color: selected
                                         ? colorScheme.primary
-                                        : colorScheme.outline.withOpacity(
+                                        : colorScheme.outline.withValues(alpha: 
                                             0.22,
                                           ),
                                   ),
@@ -316,14 +316,14 @@ class ChooseCategoryScreen extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(
                 16,
               ),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),

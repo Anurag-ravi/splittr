@@ -16,7 +16,6 @@ class UserModel with _$UserModel {
     @HiveField(2) required String email,
     @HiveField(3) @JsonKey(name: 'country_code') required String countryCode,
     @HiveField(4) required String phone,
-    @HiveField(5) @JsonKey(name: 'upi_id') required String upiId,
     @HiveField(6) required String dp,
   }) = _UserModel;
 
@@ -29,7 +28,6 @@ class UserModel with _$UserModel {
         email: email,
         countryCode: countryCode,
         phone: phone,
-        upiId: upiId,
         dp: dp,
       );
 
@@ -39,7 +37,6 @@ class UserModel with _$UserModel {
         email: e.email,
         countryCode: e.countryCode,
         phone: e.phone,
-        upiId: e.upiId,
         dp: e.dp,
       );
 }

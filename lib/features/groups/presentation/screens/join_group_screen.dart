@@ -130,10 +130,10 @@ class _JoinGroupScreenState extends ConsumerState<JoinGroupScreen> {
         ),
       ),
       labelStyle: theme.textTheme.bodyLarge?.copyWith(
-        color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
       ),
       hintStyle: theme.textTheme.bodyLarge?.copyWith(
-        color: theme.textTheme.bodyMedium?.color?.withOpacity(0.45),
+        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.45),
       ),
     );
   }
@@ -225,7 +225,7 @@ class _JoinGroupScreenState extends ConsumerState<JoinGroupScreen> {
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     height: 1.6,
-                    color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                   ),
                 ),
               ),

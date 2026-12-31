@@ -24,7 +24,8 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    final listAsync = ref.watch(groupsListProvider);
+    // Watched only so the screen rebuilds when the list reloads.
+    ref.watch(groupsListProvider);
 
     final listNotifier = ref.read(groupsListProvider.notifier);
 
@@ -73,8 +74,6 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
 
                             final isOwed = summary.amount > 0;
 
-                            final amount = summary.amount.abs();
-
                             final isSettled = summary.amount == 0;
 
                             return Padding(
@@ -102,14 +101,14 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
                                     borderRadius: BorderRadius.circular(28),
 
                                     // GLASS SURFACE
-                                    color: colorScheme.surface.withOpacity(
+                                    color: colorScheme.surface.withValues(alpha: 
                                       theme.brightness == Brightness.dark
                                           ? 0.88
                                           : 0.96,
                                     ),
 
                                     border: Border.all(
-                                      color: colorScheme.primary.withOpacity(
+                                      color: colorScheme.primary.withValues(alpha: 
                                         theme.brightness == Brightness.dark
                                             ? 0.12
                                             : 0.08,
@@ -119,7 +118,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
                                     // NEON GLOW
                                     boxShadow: [
                                       BoxShadow(
-                                        color: colorScheme.primary.withOpacity(
+                                        color: colorScheme.primary.withValues(alpha: 
                                           theme.brightness == Brightness.dark
                                               ? 0.10
                                               : 0.04,
@@ -129,7 +128,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
                                         offset: const Offset(0, 10),
                                       ),
                                       BoxShadow(
-                                        color: Colors.black.withOpacity(
+                                        color: Colors.black.withValues(alpha: 
                                           theme.brightness == Brightness.dark
                                               ? 0.14
                                               : 0.04,
@@ -154,19 +153,19 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
                                               end: Alignment.bottomRight,
                                               colors: [
                                                 colorScheme.primary
-                                                    .withOpacity(0.20),
+                                                    .withValues(alpha: 0.20),
                                                 colorScheme.primary
-                                                    .withOpacity(0.05),
+                                                    .withValues(alpha: 0.05),
                                               ],
                                             ),
                                             border: Border.all(
                                               color: colorScheme.primary
-                                                  .withOpacity(0.16),
+                                                  .withValues(alpha: 0.16),
                                             ),
                                             boxShadow: [
                                               BoxShadow(
                                                 color: colorScheme.primary
-                                                    .withOpacity(0.14),
+                                                    .withValues(alpha: 0.14),
                                                 blurRadius: 18,
                                                 spreadRadius: -2,
                                               ),
@@ -208,7 +207,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
                                                       ?.copyWith(
                                                     color: theme.textTheme
                                                         .bodyMedium?.color
-                                                        ?.withOpacity(0.6),
+                                                        ?.withValues(alpha: 0.6),
                                                     fontWeight: FontWeight.w500,
                                                   ),
                                                 )
@@ -261,7 +260,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  colorScheme.primary.withOpacity(0.16),
+                  colorScheme.primary.withValues(alpha: 0.16),
                   Colors.transparent,
                 ],
               ),
@@ -287,7 +286,7 @@ class _GroupScreenState extends ConsumerState<GroupScreen> {
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge?.copyWith(
                 height: 1.6,
-                color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
               ),
             ),
           ),

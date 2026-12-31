@@ -22,7 +22,6 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
       email: fields[2] as String,
       countryCode: fields[3] as String,
       phone: fields[4] as String,
-      upiId: fields[5] as String,
       dp: fields[6] as String,
     );
   }
@@ -30,7 +29,7 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
   @override
   void write(BinaryWriter writer, UserModel obj) {
     writer
-      ..writeByte(7)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -41,8 +40,6 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
       ..write(obj.countryCode)
       ..writeByte(4)
       ..write(obj.phone)
-      ..writeByte(5)
-      ..write(obj.upiId)
       ..writeByte(6)
       ..write(obj.dp);
   }
@@ -69,7 +66,6 @@ _$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
       email: json['email'] as String,
       countryCode: json['country_code'] as String,
       phone: json['phone'] as String,
-      upiId: json['upi_id'] as String,
       dp: json['dp'] as String,
     );
 
@@ -80,6 +76,5 @@ Map<String, dynamic> _$$UserModelImplToJson(_$UserModelImpl instance) =>
       'email': instance.email,
       'country_code': instance.countryCode,
       'phone': instance.phone,
-      'upi_id': instance.upiId,
       'dp': instance.dp,
     };

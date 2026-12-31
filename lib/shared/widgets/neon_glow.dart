@@ -38,12 +38,12 @@ class NeonGlow extends StatelessWidget {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: color.withOpacity(glowOpacity),
+                  color: color.withValues(alpha: glowOpacity),
                   blurRadius: radius,
                   spreadRadius: spread,
                 ),
                 BoxShadow(
-                  color: color.withOpacity(glowOpacity * 0.5),
+                  color: color.withValues(alpha: glowOpacity * 0.5),
                   blurRadius: radius * 1.6,
                   spreadRadius: spread * 1.5,
                 ),
@@ -60,7 +60,7 @@ class NeonGlow extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  color.withOpacity(glowOpacity),
+                  color.withValues(alpha: glowOpacity),
                   Colors.transparent,
                 ],
               ),

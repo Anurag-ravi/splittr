@@ -13,15 +13,6 @@ class AuthRepository {
 
   final SharedPreferences _prefs;
 
-  Future<Map<String, dynamic>?> requestOtp(
-          BuildContext context, String email) =>
-      AppHttpClient.post(context, '/auth/otp-login', {'email': email});
-
-  Future<Map<String, dynamic>?> verifyOtp(
-          String email, String otp, String hash) =>
-      AppHttpClient.postPublic(
-          '/auth/otp-verify', {'email': email, 'otp': otp, 'hash': hash});
-
   Future<Map<String, dynamic>?> oauthLogin(
           BuildContext context, String firebaseToken) =>
       AppHttpClient.post(
@@ -32,13 +23,11 @@ class AuthRepository {
     required String name,
     required String countryCode,
     required String number,
-    required String upiId,
   }) =>
       AppHttpClient.post(context, '/auth/oauth-register', {
         'name': name,
         'country_code': countryCode,
         'number': number,
-        'upi_id': upiId,
       });
 
   Future<Map<String, dynamic>?> updateProfile(
@@ -46,13 +35,11 @@ class AuthRepository {
     required String name,
     required String countryCode,
     required String number,
-    required String upiId,
   }) =>
       AppHttpClient.post(context, '/auth/update-profile', {
         'name': name,
         'country_code': countryCode,
         'number': number,
-        'upi_id': upiId,
       });
 
   Future<void> saveSession({

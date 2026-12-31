@@ -1,6 +1,5 @@
 // remove_from_group_screen.dart
 
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:splittr/core/network/http_client.dart';
@@ -211,7 +210,7 @@ class _RemoveFromGroupScreenState extends State<RemoveFromGroupScreen> {
                 'Friends in this group',
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: theme.textTheme.bodySmall?.color?.withOpacity(0.65),
+                  color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.65),
                 ),
               ),
             );
@@ -239,12 +238,12 @@ class _RemoveFromGroupScreenState extends State<RemoveFromGroupScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(22),
                 color: _selected[index]
-                    ? Colors.red.withOpacity(0.08)
-                    : colorScheme.surface.withOpacity(0.88),
+                    ? Colors.red.withValues(alpha: 0.08)
+                    : colorScheme.surface.withValues(alpha: 0.88),
                 border: Border.all(
                   color: _selected[index]
-                      ? Colors.red.withOpacity(0.20)
-                      : colorScheme.primary.withOpacity(0.05),
+                      ? Colors.red.withValues(alpha: 0.20)
+                      : colorScheme.primary.withValues(alpha: 0.05),
                 ),
               ),
               child: Opacity(
@@ -280,7 +279,7 @@ class _RemoveFromGroupScreenState extends State<RemoveFromGroupScreen> {
                                 'Unsettled balances remaining',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.textTheme.bodySmall?.color
-                                      ?.withOpacity(0.55),
+                                      ?.withValues(alpha: 0.55),
                                 ),
                               ),
                             ),

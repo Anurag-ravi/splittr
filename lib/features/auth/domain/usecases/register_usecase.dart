@@ -10,8 +10,7 @@ class RegisterUseCase {
     required String name,
     required String countryCode,
     required String phone,
-    required String upiId,
   }) =>
       _repo.register(
-          name: name, countryCode: countryCode, phone: phone, upiId: upiId);
+          name: name, countryCode: countryCode, phone: phone);
 }

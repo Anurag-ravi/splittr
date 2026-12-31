@@ -28,7 +28,8 @@ mixin _$TripMemberModel {
   @HiveField(2)
   String get user => throw _privateConstructorUsedError;
   @HiveField(3)
-  String get name => throw _privateConstructorUsedError;
+  String get name =>
+      throw _privateConstructorUsedError; // Members created by early versions lack these two fields.
   @HiveField(4)
   String get dp => throw _privateConstructorUsedError;
   @HiveField(5)
@@ -176,8 +177,8 @@ class _$TripMemberModelImpl extends _TripMemberModel {
       @HiveField(1) required this.trip,
       @HiveField(2) required this.user,
       @HiveField(3) required this.name,
-      @HiveField(4) required this.dp,
-      @HiveField(5) required this.involved})
+      @HiveField(4) this.dp = '1',
+      @HiveField(5) this.involved = true})
       : super._();
 
   factory _$TripMemberModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -196,10 +197,13 @@ class _$TripMemberModelImpl extends _TripMemberModel {
   @override
   @HiveField(3)
   final String name;
+// Members created by early versions lack these two fields.
   @override
+  @JsonKey()
   @HiveField(4)
   final String dp;
   @override
+  @JsonKey()
   @HiveField(5)
   final bool involved;
 
@@ -248,8 +252,8 @@ abstract class _TripMemberModel extends TripMemberModel {
       @HiveField(1) required final String trip,
       @HiveField(2) required final String user,
       @HiveField(3) required final String name,
-      @HiveField(4) required final String dp,
-      @HiveField(5) required final bool involved}) = _$TripMemberModelImpl;
+      @HiveField(4) final String dp,
+      @HiveField(5) final bool involved}) = _$TripMemberModelImpl;
   const _TripMemberModel._() : super._();
 
   factory _TripMemberModel.fromJson(Map<String, dynamic> json) =
@@ -268,7 +272,7 @@ abstract class _TripMemberModel extends TripMemberModel {
   @override
   @HiveField(3)
   String get name;
-  @override
+  @override // Members created by early versions lack these two fields.
   @HiveField(4)
   String get dp;
   @override

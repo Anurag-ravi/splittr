@@ -55,7 +55,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         return colorScheme.error;
 
       default:
-        return Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.6) ??
+        return Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6) ??
             Colors.grey;
     }
   }
@@ -81,10 +81,6 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           ),
         ),
         data: (feed) {
-          if (feed == null) {
-            return const AppLoader();
-          }
-
           final items = feed.items;
 
           final loadingMore = feed.loadingMore;
@@ -197,7 +193,7 @@ class _ActivityTile extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: unread
-              ? colorScheme.surface.withOpacity(
+              ? colorScheme.surface.withValues(alpha: 
                   theme.brightness == Brightness.dark ? 0.92 : 1,
                 )
               : Colors.transparent,
@@ -215,7 +211,7 @@ class _ActivityTile extends StatelessWidget {
           boxShadow: unread
               ? [
                   BoxShadow(
-                    color: colorScheme.primary.withOpacity(
+                    color: colorScheme.primary.withValues(alpha: 
                       theme.brightness == Brightness.dark ? 0.08 : 0.03,
                     ),
                     blurRadius: 24,
@@ -256,7 +252,7 @@ class _ActivityTile extends StatelessWidget {
                         color: unread
                             ? colorScheme.onSurface
                             : theme.textTheme.titleSmall?.color
-                                ?.withOpacity(0.78),
+                                ?.withValues(alpha: 0.78),
                       ),
                     ),
                     if (activity.subtitle != null) ...[
@@ -266,7 +262,7 @@ class _ActivityTile extends StatelessWidget {
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: unread
                               ? subtitleColor
-                              : subtitleColor.withOpacity(0.72),
+                              : subtitleColor.withValues(alpha: 0.72),
                           fontWeight: FontWeight.w700,
                         ),
                       ),
@@ -281,8 +277,8 @@ class _ActivityTile extends StatelessWidget {
                   dateText,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: unread
-                        ? theme.textTheme.bodySmall?.color?.withOpacity(0.52)
-                        : theme.textTheme.bodySmall?.color?.withOpacity(0.32),
+                        ? theme.textTheme.bodySmall?.color?.withValues(alpha: 0.52)
+                        : theme.textTheme.bodySmall?.color?.withValues(alpha: 0.32),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -320,7 +316,7 @@ class _EmptyState extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      colorScheme.primary.withOpacity(0.18),
+                      colorScheme.primary.withValues(alpha: 0.18),
                       Colors.transparent,
                     ],
                   ),
@@ -345,7 +341,7 @@ class _EmptyState extends StatelessWidget {
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge?.copyWith(
                 height: 1.7,
-                color: theme.textTheme.bodyMedium?.color?.withOpacity(0.68),
+                color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.68),
               ),
             ),
           ],

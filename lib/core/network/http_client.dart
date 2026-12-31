@@ -1,14 +1,14 @@
 import 'dart:convert';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:splittr/core/constants/app_constants.dart';
+import 'package:splittr/core/network/session_guard.dart';
 
 /// Centralised HTTP client. All requests read url/token from SharedPreferences,
-/// attach auth headers, enforce a 10-second timeout, and handle 401 by
-/// clearing the session and pushing the caller to LoginPage.
+/// attach auth headers, enforce a 10-second timeout, and hand a 401 to
+/// [SessionGuard], which clears the session and shows the login screen.
 class AppHttpClient {
   static const Duration _timeout = Duration(seconds: 10);
 
@@ -26,7 +26,7 @@ class AppHttpClient {
       final res = await http
           .get(Uri.parse('${cfg.url}$endpoint'), headers: cfg.headers)
           .timeout(_timeout, onTimeout: () => _timeoutResponse());
-      return _handle(res, context, cfg.prefs);
+      return _handle(res, cfg);
     } catch (_) {
       return null;
     }
@@ -47,7 +47,7 @@ class AppHttpClient {
             body: jsonEncode(body),
           )
           .timeout(_timeout, onTimeout: () => _timeoutResponse());
-      return _handle(res, context, cfg.prefs);
+      return _handle(res, cfg);
     } catch (_) {
       return null;
     }
@@ -63,35 +63,7 @@ class AppHttpClient {
       final res = await http
           .delete(Uri.parse('${cfg.url}$endpoint'), headers: cfg.headers)
           .timeout(_timeout, onTimeout: () => _timeoutResponse());
-      if (res.statusCode == 200) return jsonDecode(res.body);
-      return null;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  /// Unauthenticated POST — returns parsed JSON. Used for OTP verify and
-  /// other pre-auth calls that cannot supply a BuildContext.
-  static Future<Map<String, dynamic>?> postPublic(
-    String endpoint,
-    Map<String, dynamic> body,
-  ) async {
-    final prefs = await SharedPreferences.getInstance();
-    final url = prefs.getString(AppConstants.prefKeyUrl);
-    if (url == null) return null;
-    try {
-      final res = await http
-          .post(
-            Uri.parse('$url$endpoint'),
-            headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json',
-            },
-            body: jsonEncode(body),
-          )
-          .timeout(_timeout, onTimeout: () => _timeoutResponse());
-      if (res.statusCode != 200) return null;
-      return jsonDecode(res.body) as Map<String, dynamic>;
+      return _handle(res, cfg);
     } catch (_) {
       return null;
     }
@@ -130,36 +102,19 @@ class AppHttpClient {
     return _RequestConfig(url: url, token: token, prefs: prefs);
   }
 
-  static Map<String, dynamic>? _handle(
-    http.Response res,
-    BuildContext context,
-    SharedPreferences prefs,
-  ) {
+  static Map<String, dynamic>? _handle(http.Response res, _RequestConfig cfg) {
+    if (res.statusCode == 401) {
+      SessionGuard.expire(rejectedToken: cfg.token);
+      return null;
+    }
     if (res.statusCode != 200) return null;
     final data = jsonDecode(res.body) as Map<String, dynamic>;
     if (data['status'] == 401) {
-      _forceLogout(context, prefs);
+      SessionGuard.expire(rejectedToken: cfg.token);
       return null;
     }
-    if (data['token'] != null) {
-      prefs.setString(AppConstants.prefKeyToken, data['token'] as String);
-    }
+    SessionGuard.storeRenewedToken(data['token'], sentToken: cfg.token);
     return data;
-  }
-
-  static Future<void> _forceLogout(
-    BuildContext context,
-    SharedPreferences prefs,
-  ) async {
-    await prefs.setBool(AppConstants.prefKeyRegisteredNow, true);
-    await prefs.remove(AppConstants.prefKeyToken);
-    await prefs.remove(AppConstants.prefKeyUser);
-    await FirebaseAuth.instance.signOut();
-    // Avoid a circular import by using a dynamic push via route name.
-    // The LoginPage registers itself as '/login' in main.dart.
-    if (context.mounted) {
-      Navigator.of(context).pushNamedAndRemoveUntil('/login', (_) => false);
-    }
   }
 }
 

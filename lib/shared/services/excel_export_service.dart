@@ -143,6 +143,8 @@ abstract final class ExcelExportService {
     List<List<CellValue>> rows,
     BuildContext context,
   ) async {
+    // Read before the first await: the context may be gone afterwards.
+    final actionColor = Theme.of(context).colorScheme.primary;
     final excel = Excel.createExcel();
     final sheet = excel['Sheet1'];
     final colWidths = List.filled(rows[0].length, 0);
@@ -208,7 +210,7 @@ abstract final class ExcelExportService {
       content: Text('Downloaded splittr_$tripName.xlsx'),
       action: SnackBarAction(
         label: 'Open',
-        textColor: Theme.of(context).colorScheme.primary,
+        textColor: actionColor,
         onPressed: () async {
           await SharePlus.instance.share(
             ShareParams(

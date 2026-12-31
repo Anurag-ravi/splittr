@@ -252,7 +252,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                                   end: Alignment.bottomRight,
                                   colors: [
                                     colorScheme.primary,
-                                    colorScheme.primary.withOpacity(
+                                    colorScheme.primary.withValues(alpha: 
                                       0.88,
                                     ),
                                   ],
@@ -299,17 +299,17 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                           borderRadius: BorderRadius.circular(
                             32,
                           ),
-                          color: colorScheme.surface.withOpacity(
+                          color: colorScheme.surface.withValues(alpha: 
                             theme.brightness == Brightness.dark ? 0.92 : 0.97,
                           ),
                           border: Border.all(
-                            color: colorScheme.primary.withOpacity(
+                            color: colorScheme.primary.withValues(alpha: 
                               0.10,
                             ),
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: colorScheme.primary.withOpacity(
+                              color: colorScheme.primary.withValues(alpha: 
                                 0.10,
                               ),
                               blurRadius: 34,
@@ -340,10 +340,10 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(18),
                                     color:
-                                        colorScheme.surface.withOpacity(0.80),
+                                        colorScheme.surface.withValues(alpha: 0.80),
                                     border: Border.all(
                                       color:
-                                          colorScheme.primary.withOpacity(0.10),
+                                          colorScheme.primary.withValues(alpha: 0.10),
                                     ),
                                   ),
                                   child: Icon(
@@ -386,9 +386,9 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                               ),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(24),
-                                color: colorScheme.surface.withOpacity(0.72),
+                                color: colorScheme.surface.withValues(alpha: 0.72),
                                 border: Border.all(
-                                  color: colorScheme.primary.withOpacity(0.08),
+                                  color: colorScheme.primary.withValues(alpha: 0.08),
                                 ),
                               ),
                               child: Row(
@@ -401,7 +401,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                                         18,
                                       ),
                                       color:
-                                          colorScheme.primary.withOpacity(0.10),
+                                          colorScheme.primary.withValues(alpha: 0.10),
                                     ),
                                     child: Icon(
                                       Icons.currency_rupee_rounded,
@@ -443,7 +443,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
                                             ?.copyWith(
                                           color: theme
                                               .textTheme.bodyMedium?.color
-                                              ?.withOpacity(
+                                              ?.withValues(alpha: 
                                             0.28,
                                           ),
                                           fontWeight: FontWeight.w700,
@@ -558,7 +558,7 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
         Container(
           width: 80,
           height: 80,
-          decoration: BoxDecoration(
+          decoration: const BoxDecoration(
             shape: BoxShape.circle,
           ),
           child: ProfileImage(
@@ -605,11 +605,11 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22),
-          color: colorScheme.surface.withOpacity(
+          color: colorScheme.surface.withValues(alpha: 
             0.72,
           ),
           border: Border.all(
-            color: colorScheme.primary.withOpacity(
+            color: colorScheme.primary.withValues(alpha: 
               0.08,
             ),
           ),
@@ -665,14 +665,14 @@ class _RecordPaymentScreenState extends ConsumerState<RecordPaymentScreen> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(
                 16,
               ),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),

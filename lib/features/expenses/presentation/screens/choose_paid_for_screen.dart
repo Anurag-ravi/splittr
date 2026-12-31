@@ -2,11 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:splittr/core/theme/app_colors.dart';
 import 'package:splittr/core/utils/amount_formatter.dart';
 import 'package:splittr/core/utils/haptics.dart';
 import 'package:splittr/core/widgets/profile_image.dart';
-import 'package:splittr/features/expenses/data/models/expense_model.dart';
 import 'package:splittr/features/expenses/presentation/models/split_ui_models.dart';
 import 'package:splittr/features/trips/data/models/trip_member_model.dart';
 import 'package:splittr/shared/widgets/neon_glow.dart';
@@ -408,7 +406,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                           'Choose how expense is divided',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color:
-                                theme.textTheme.bodyMedium?.color?.withOpacity(
+                                theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                               0.68,
                             ),
                           ),
@@ -434,7 +432,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                               end: Alignment.bottomRight,
                               colors: [
                                 colorScheme.primary,
-                                colorScheme.primary.withOpacity(
+                                colorScheme.primary.withValues(alpha: 
                                   0.88,
                                 ),
                               ],
@@ -468,11 +466,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                   borderRadius: BorderRadius.circular(
                     22,
                   ),
-                  color: colorScheme.surface.withOpacity(
+                  color: colorScheme.surface.withValues(alpha: 
                     0.72,
                   ),
                   border: Border.all(
-                    color: colorScheme.primary.withOpacity(
+                    color: colorScheme.primary.withValues(alpha: 
                       0.08,
                     ),
                   ),
@@ -484,14 +482,14 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     borderRadius: BorderRadius.circular(
                       18,
                     ),
-                    color: colorScheme.primary.withOpacity(
+                    color: colorScheme.primary.withValues(alpha: 
                       0.14,
                     ),
                   ),
                   indicatorSize: TabBarIndicatorSize.tab,
                   labelColor: colorScheme.primary,
                   unselectedLabelColor:
-                      theme.textTheme.bodyMedium?.color?.withOpacity(
+                      theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                     0.64,
                   ),
                   labelStyle: theme.textTheme.titleSmall?.copyWith(
@@ -557,11 +555,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
             borderRadius: BorderRadius.circular(
               24,
             ),
-            color: colorScheme.surface.withOpacity(
+            color: colorScheme.surface.withValues(alpha: 
               0.72,
             ),
             border: Border.all(
-              color: colorScheme.primary.withOpacity(
+              color: colorScheme.primary.withValues(alpha: 
                 0.08,
               ),
             ),
@@ -575,7 +573,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     Text(
                       'Per Person',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                           0.66,
                         ),
                       ),
@@ -596,7 +594,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
               Container(
                 width: 1,
                 height: 44,
-                color: colorScheme.outline.withOpacity(
+                color: colorScheme.outline.withValues(alpha: 
                   0.12,
                 ),
               ),
@@ -607,7 +605,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     Text(
                       'People',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                           0.66,
                         ),
                       ),
@@ -658,11 +656,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                 borderRadius: BorderRadius.circular(
                   20,
                 ),
-                color: colorScheme.surface.withOpacity(
+                color: colorScheme.surface.withValues(alpha: 
                   0.72,
                 ),
                 border: Border.all(
-                  color: colorScheme.primary.withOpacity(
+                  color: colorScheme.primary.withValues(alpha: 
                     0.08,
                   ),
                 ),
@@ -756,15 +754,15 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                       borderRadius: BorderRadius.circular(
                         28,
                       ),
-                      color: colorScheme.surface.withOpacity(
+                      color: colorScheme.surface.withValues(alpha: 
                         theme.brightness == Brightness.dark ? 0.92 : 0.97,
                       ),
                       border: Border.all(
                         color: selected
-                            ? colorScheme.primary.withOpacity(
+                            ? colorScheme.primary.withValues(alpha: 
                                 0.18,
                               )
-                            : colorScheme.outline.withOpacity(
+                            : colorScheme.outline.withValues(alpha: 
                                 0.08,
                               ),
                       ),
@@ -802,7 +800,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                                   color: selected
                                       ? colorScheme.primary
                                       : theme.textTheme.bodyMedium?.color
-                                          ?.withOpacity(
+                                          ?.withValues(alpha: 
                                           0.64,
                                         ),
                                 ),
@@ -824,7 +822,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                             border: Border.all(
                               color: selected
                                   ? colorScheme.primary
-                                  : colorScheme.outline.withOpacity(
+                                  : colorScheme.outline.withValues(alpha: 
                                       0.22,
                                     ),
                             ),
@@ -874,11 +872,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
             borderRadius: BorderRadius.circular(
               24,
             ),
-            color: colorScheme.surface.withOpacity(
+            color: colorScheme.surface.withValues(alpha: 
               0.72,
             ),
             border: Border.all(
-              color: colorScheme.primary.withOpacity(
+              color: colorScheme.primary.withValues(alpha: 
                 0.08,
               ),
             ),
@@ -892,7 +890,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     Text(
                       'Assigned',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                           0.66,
                         ),
                       ),
@@ -913,7 +911,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
               Container(
                 width: 1,
                 height: 44,
-                color: colorScheme.outline.withOpacity(
+                color: colorScheme.outline.withValues(alpha: 
                   0.12,
                 ),
               ),
@@ -924,7 +922,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     Text(
                       widget.amount - _total >= 0 ? 'Remaining' : 'Exceeded',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                           0.66,
                         ),
                       ),
@@ -972,11 +970,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     borderRadius: BorderRadius.circular(
                       28,
                     ),
-                    color: colorScheme.surface.withOpacity(
+                    color: colorScheme.surface.withValues(alpha: 
                       theme.brightness == Brightness.dark ? 0.92 : 0.97,
                     ),
                     border: Border.all(
-                      color: colorScheme.primary.withOpacity(
+                      color: colorScheme.primary.withValues(alpha: 
                         0.08,
                       ),
                     ),
@@ -1010,7 +1008,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                               'Enter custom amount',
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: theme.textTheme.bodyMedium?.color
-                                    ?.withOpacity(
+                                    ?.withValues(alpha: 
                                   0.64,
                                 ),
                               ),
@@ -1032,11 +1030,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                             borderRadius: BorderRadius.circular(
                               18,
                             ),
-                            color: colorScheme.surface.withOpacity(
+                            color: colorScheme.surface.withValues(alpha: 
                               0.72,
                             ),
                             border: Border.all(
-                              color: colorScheme.primary.withOpacity(
+                              color: colorScheme.primary.withValues(alpha: 
                                 0.08,
                               ),
                             ),
@@ -1140,11 +1138,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
             borderRadius: BorderRadius.circular(
               24,
             ),
-            color: colorScheme.surface.withOpacity(
+            color: colorScheme.surface.withValues(alpha: 
               0.72,
             ),
             border: Border.all(
-              color: colorScheme.primary.withOpacity(
+              color: colorScheme.primary.withValues(alpha: 
                 0.08,
               ),
             ),
@@ -1158,7 +1156,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     Text(
                       'Total Shares',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                           0.66,
                         ),
                       ),
@@ -1179,7 +1177,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
               Container(
                 width: 1,
                 height: 44,
-                color: colorScheme.outline.withOpacity(
+                color: colorScheme.outline.withValues(alpha: 
                   0.12,
                 ),
               ),
@@ -1190,7 +1188,7 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     Text(
                       'Amount',
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                           0.66,
                         ),
                       ),
@@ -1240,11 +1238,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                     borderRadius: BorderRadius.circular(
                       28,
                     ),
-                    color: colorScheme.surface.withOpacity(
+                    color: colorScheme.surface.withValues(alpha: 
                       theme.brightness == Brightness.dark ? 0.92 : 0.97,
                     ),
                     border: Border.all(
-                      color: colorScheme.primary.withOpacity(
+                      color: colorScheme.primary.withValues(alpha: 
                         0.08,
                       ),
                     ),
@@ -1298,11 +1296,11 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
                             borderRadius: BorderRadius.circular(
                               18,
                             ),
-                            color: colorScheme.surface.withOpacity(
+                            color: colorScheme.surface.withValues(alpha: 
                               0.72,
                             ),
                             border: Border.all(
-                              color: colorScheme.primary.withOpacity(
+                              color: colorScheme.primary.withValues(alpha: 
                                 0.08,
                               ),
                             ),
@@ -1406,14 +1404,14 @@ class _ChoosePaidForScreenState extends State<ChoosePaidForScreen>
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(
                 16,
               ),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),

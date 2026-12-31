@@ -26,11 +26,7 @@ class EditProfileScreen extends ConsumerStatefulWidget {
 class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   late final TextEditingController _nameController;
 
-  late final TextEditingController _upiController;
-
   bool _nameValid = true;
-
-  bool _upiValid = true;
 
   String _countryCode = '';
 
@@ -42,10 +38,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
 
     _nameController = TextEditingController(
       text: widget.user.name,
-    );
-
-    _upiController = TextEditingController(
-      text: widget.user.upiId,
     );
 
     _countryCode = widget.user.countryCode;
@@ -95,15 +87,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   void dispose() {
     _nameController.dispose();
 
-    _upiController.dispose();
-
     super.dispose();
-  }
-
-  bool _isValidUpiId(String id) {
-    return RegExp(
-      r'^[a-z0-9.\-]{2,256}@[a-z]{2,64}$',
-    ).hasMatch(id);
   }
 
   void _showSnack(String msg) {
@@ -154,16 +138,16 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
               child: Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: colorScheme.surface.withOpacity(
+                  color: colorScheme.surface.withValues(alpha: 
                     theme.brightness == Brightness.dark ? 0.92 : 0.98,
                   ),
                   borderRadius: BorderRadius.circular(34),
                   border: Border.all(
-                    color: colorScheme.primary.withOpacity(0.10),
+                    color: colorScheme.primary.withValues(alpha: 0.10),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(
+                      color: Colors.black.withValues(alpha: 
                         theme.brightness == Brightness.dark ? 0.16 : 0.04,
                       ),
                       blurRadius: 24,
@@ -176,7 +160,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                     Container(
                       width: 108,
                       height: 108,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                       ),
                       child: Padding(
@@ -189,7 +173,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       ),
                     ),
                     const SizedBox(height: 28),
-                    _Label(
+                    const _Label(
                       text: 'Name',
                     ),
                     const SizedBox(height: 10),
@@ -204,7 +188,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                       },
                     ),
                     const SizedBox(height: 22),
-                    _Label(
+                    const _Label(
                       text: 'Mobile',
                     ),
                     const SizedBox(height: 10),
@@ -213,7 +197,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                         color: colorScheme.surface,
                         borderRadius: BorderRadius.circular(22),
                         border: Border.all(
-                          color: colorScheme.primary.withOpacity(0.08),
+                          color: colorScheme.primary.withValues(alpha: 0.08),
                         ),
                       ),
                       child: IntlPhoneField(
@@ -227,7 +211,7 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                           hintText: 'Phone number',
                           hintStyle: theme.textTheme.bodyLarge?.copyWith(
                             color: theme.textTheme.bodyLarge?.color
-                                ?.withOpacity(0.42),
+                                ?.withValues(alpha: 0.42),
                           ),
                           border: InputBorder.none,
                           contentPadding: const EdgeInsets.all(18),
@@ -238,21 +222,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                           _number = phone.number;
                         },
                       ),
-                    ),
-                    const SizedBox(height: 22),
-                    _Label(
-                      text: 'UPI ID',
-                    ),
-                    const SizedBox(height: 10),
-                    _InputField(
-                      controller: _upiController,
-                      hint: 'example@upi',
-                      error: !_upiValid ? 'Please enter valid UPI ID' : null,
-                      onChanged: (_) {
-                        setState(() {
-                          _upiValid = true;
-                        });
-                      },
                     ),
                     const SizedBox(height: 34),
                     NeonGlow(
@@ -271,17 +240,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                                 final nameOk =
                                     _nameController.text.trim().isNotEmpty;
 
-                                final upiOk = _isValidUpiId(
-                                  _upiController.text.trim(),
-                                );
-
                                 setState(() {
                                   _nameValid = nameOk;
-
-                                  _upiValid = upiOk;
                                 });
 
-                                if (!nameOk || !upiOk) {
+                                if (!nameOk) {
                                   return;
                                 }
 
@@ -289,7 +252,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                                   name: _nameController.text.trim(),
                                   countryCode: _countryCode,
                                   phone: _number,
-                                  upiId: _upiController.text.trim(),
                                 );
                               },
                         child: Container(
@@ -350,7 +312,7 @@ class _Label extends StatelessWidget {
         text,
         style: theme.textTheme.titleSmall?.copyWith(
           fontWeight: FontWeight.w700,
-          color: theme.textTheme.bodyMedium?.color?.withOpacity(0.72),
+          color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.72),
         ),
       ),
     );
@@ -388,7 +350,7 @@ class _InputField extends StatelessWidget {
             border: Border.all(
               color: error != null
                   ? colorScheme.error
-                  : colorScheme.primary.withOpacity(0.08),
+                  : colorScheme.primary.withValues(alpha: 0.08),
             ),
           ),
           child: TextField(
@@ -398,7 +360,7 @@ class _InputField extends StatelessWidget {
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.textTheme.bodyLarge?.color?.withOpacity(0.42),
+                color: theme.textTheme.bodyLarge?.color?.withValues(alpha: 0.42),
               ),
               border: InputBorder.none,
               contentPadding: const EdgeInsets.symmetric(

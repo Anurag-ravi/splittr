@@ -32,9 +32,6 @@ mixin _$UserModel {
   String get countryCode => throw _privateConstructorUsedError;
   @HiveField(4)
   String get phone => throw _privateConstructorUsedError;
-  @HiveField(5)
-  @JsonKey(name: 'upi_id')
-  String get upiId => throw _privateConstructorUsedError;
   @HiveField(6)
   String get dp => throw _privateConstructorUsedError;
 
@@ -55,7 +52,6 @@ abstract class $UserModelCopyWith<$Res> {
       @HiveField(2) String email,
       @HiveField(3) @JsonKey(name: 'country_code') String countryCode,
       @HiveField(4) String phone,
-      @HiveField(5) @JsonKey(name: 'upi_id') String upiId,
       @HiveField(6) String dp});
 }
 
@@ -77,7 +73,6 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
     Object? email = null,
     Object? countryCode = null,
     Object? phone = null,
-    Object? upiId = null,
     Object? dp = null,
   }) {
     return _then(_value.copyWith(
@@ -101,10 +96,6 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
               as String,
-      upiId: null == upiId
-          ? _value.upiId
-          : upiId // ignore: cast_nullable_to_non_nullable
-              as String,
       dp: null == dp
           ? _value.dp
           : dp // ignore: cast_nullable_to_non_nullable
@@ -127,7 +118,6 @@ abstract class _$$UserModelImplCopyWith<$Res>
       @HiveField(2) String email,
       @HiveField(3) @JsonKey(name: 'country_code') String countryCode,
       @HiveField(4) String phone,
-      @HiveField(5) @JsonKey(name: 'upi_id') String upiId,
       @HiveField(6) String dp});
 }
 
@@ -147,7 +137,6 @@ class __$$UserModelImplCopyWithImpl<$Res>
     Object? email = null,
     Object? countryCode = null,
     Object? phone = null,
-    Object? upiId = null,
     Object? dp = null,
   }) {
     return _then(_$UserModelImpl(
@@ -171,10 +160,6 @@ class __$$UserModelImplCopyWithImpl<$Res>
           ? _value.phone
           : phone // ignore: cast_nullable_to_non_nullable
               as String,
-      upiId: null == upiId
-          ? _value.upiId
-          : upiId // ignore: cast_nullable_to_non_nullable
-              as String,
       dp: null == dp
           ? _value.dp
           : dp // ignore: cast_nullable_to_non_nullable
@@ -192,7 +177,6 @@ class _$UserModelImpl extends _UserModel {
       @HiveField(2) required this.email,
       @HiveField(3) @JsonKey(name: 'country_code') required this.countryCode,
       @HiveField(4) required this.phone,
-      @HiveField(5) @JsonKey(name: 'upi_id') required this.upiId,
       @HiveField(6) required this.dp})
       : super._();
 
@@ -217,16 +201,12 @@ class _$UserModelImpl extends _UserModel {
   @HiveField(4)
   final String phone;
   @override
-  @HiveField(5)
-  @JsonKey(name: 'upi_id')
-  final String upiId;
-  @override
   @HiveField(6)
   final String dp;
 
   @override
   String toString() {
-    return 'UserModel(id: $id, name: $name, email: $email, countryCode: $countryCode, phone: $phone, upiId: $upiId, dp: $dp)';
+    return 'UserModel(id: $id, name: $name, email: $email, countryCode: $countryCode, phone: $phone, dp: $dp)';
   }
 
   @override
@@ -240,14 +220,13 @@ class _$UserModelImpl extends _UserModel {
             (identical(other.countryCode, countryCode) ||
                 other.countryCode == countryCode) &&
             (identical(other.phone, phone) || other.phone == phone) &&
-            (identical(other.upiId, upiId) || other.upiId == upiId) &&
             (identical(other.dp, dp) || other.dp == dp));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, id, name, email, countryCode, phone, upiId, dp);
+      Object.hash(runtimeType, id, name, email, countryCode, phone, dp);
 
   @JsonKey(ignore: true)
   @override
@@ -272,7 +251,6 @@ abstract class _UserModel extends UserModel {
       @JsonKey(name: 'country_code')
       required final String countryCode,
       @HiveField(4) required final String phone,
-      @HiveField(5) @JsonKey(name: 'upi_id') required final String upiId,
       @HiveField(6) required final String dp}) = _$UserModelImpl;
   const _UserModel._() : super._();
 
@@ -296,10 +274,6 @@ abstract class _UserModel extends UserModel {
   @override
   @HiveField(4)
   String get phone;
-  @override
-  @HiveField(5)
-  @JsonKey(name: 'upi_id')
-  String get upiId;
   @override
   @HiveField(6)
   String get dp;

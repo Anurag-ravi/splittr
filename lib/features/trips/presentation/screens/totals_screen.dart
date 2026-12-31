@@ -97,7 +97,7 @@ class TotalsScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(30),
 
                           // GLASS
-                          color: colorScheme.surface.withOpacity(
+                          color: colorScheme.surface.withValues(alpha: 
                             theme.brightness == Brightness.dark ? 0.92 : 0.97,
                           ),
 
@@ -105,7 +105,7 @@ class TotalsScreen extends StatelessWidget {
                             color: (isPositive
                                     ? colorScheme.primary
                                     : AppColors.amber)
-                                .withOpacity(0.14),
+                                .withValues(alpha: 0.14),
                           ),
 
                           boxShadow: [
@@ -113,7 +113,7 @@ class TotalsScreen extends StatelessWidget {
                               color: (isPositive
                                       ? colorScheme.primary
                                       : AppColors.amber)
-                                  .withOpacity(
+                                  .withValues(alpha: 
                                 theme.brightness == Brightness.dark
                                     ? 0.12
                                     : 0.05,
@@ -136,7 +136,7 @@ class TotalsScreen extends StatelessWidget {
                                     (isPositive
                                             ? colorScheme.primary
                                             : AppColors.amber)
-                                        .withOpacity(0.22),
+                                        .withValues(alpha: 0.22),
                                     Colors.transparent,
                                   ],
                                 ),
@@ -158,7 +158,7 @@ class TotalsScreen extends StatelessWidget {
                                   : 'Your overall share',
                               style: theme.textTheme.bodyLarge?.copyWith(
                                 color: theme.textTheme.bodyMedium?.color
-                                    ?.withOpacity(0.70),
+                                    ?.withValues(alpha: 0.70),
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -244,15 +244,15 @@ class TotalsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        color: colorScheme.surface.withOpacity(
+        color: colorScheme.surface.withValues(alpha: 
           theme.brightness == Brightness.dark ? 0.90 : 0.97,
         ),
         border: Border.all(
-          color: color.withOpacity(0.10),
+          color: color.withValues(alpha: 0.10),
         ),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(
+            color: color.withValues(alpha: 
               theme.brightness == Brightness.dark ? 0.08 : 0.03,
             ),
             blurRadius: 24,
@@ -276,12 +276,12 @@ class TotalsScreen extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  color.withOpacity(0.18),
-                  color.withOpacity(0.05),
+                  color.withValues(alpha: 0.18),
+                  color.withValues(alpha: 0.05),
                 ],
               ),
               border: Border.all(
-                color: color.withOpacity(0.12),
+                color: color.withValues(alpha: 0.12),
               ),
             ),
             child: Icon(
@@ -311,7 +311,7 @@ class TotalsScreen extends StatelessWidget {
                 Text(
                   subtitle,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.textTheme.bodyMedium?.color?.withOpacity(0.66),
+                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.66),
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -363,12 +363,12 @@ class TotalsScreen extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),

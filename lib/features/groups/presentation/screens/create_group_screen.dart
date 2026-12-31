@@ -129,7 +129,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen> {
         ),
       ),
       labelStyle: theme.textTheme.bodyLarge?.copyWith(
-        color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
       ),
     );
   }
@@ -221,7 +221,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen> {
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     height: 1.6,
-                    color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                   ),
                 ),
               ),

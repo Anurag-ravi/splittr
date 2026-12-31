@@ -7,7 +7,6 @@ class UserEntity extends Equatable {
     required this.email,
     required this.countryCode,
     required this.phone,
-    required this.upiId,
     required this.dp,
   });
 
@@ -16,7 +15,6 @@ class UserEntity extends Equatable {
   final String email;
   final String countryCode;
   final String phone;
-  final String upiId;
   final String dp;
 
   UserEntity copyWith({
@@ -25,7 +23,6 @@ class UserEntity extends Equatable {
     String? email,
     String? countryCode,
     String? phone,
-    String? upiId,
     String? dp,
   }) =>
       UserEntity(
@@ -34,10 +31,9 @@ class UserEntity extends Equatable {
         email: email ?? this.email,
         countryCode: countryCode ?? this.countryCode,
         phone: phone ?? this.phone,
-        upiId: upiId ?? this.upiId,
         dp: dp ?? this.dp,
       );
 
   @override
-  List<Object?> get props => [id, name, email, countryCode, phone, upiId, dp];
+  List<Object?> get props => [id, name, email, countryCode, phone, dp];
 }

@@ -8,7 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:splittr/core/constants/app_constants.dart';
 import 'package:splittr/core/network/http_client.dart';
 import 'package:splittr/core/storage/hive_boxes.dart';
-import 'package:splittr/core/theme/app_colors.dart';
 import 'package:splittr/core/utils/haptics.dart';
 import 'package:splittr/core/widgets/profile_image.dart';
 import 'package:splittr/features/auth/data/models/user_model.dart';
@@ -265,7 +264,7 @@ class _AddToGroupScreenState extends State<AddToGroupScreen> {
                     ),
                   );
 
-                  if (!mounted) return;
+                  if (!context.mounted) return;
 
                   Navigator.pop(context);
                 },
@@ -280,9 +279,9 @@ class _AddToGroupScreenState extends State<AddToGroupScreen> {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(22),
-                        color: colorScheme.surface.withOpacity(0.90),
+                        color: colorScheme.surface.withValues(alpha: 0.90),
                         border: Border.all(
-                          color: colorScheme.primary.withOpacity(0.08),
+                          color: colorScheme.primary.withValues(alpha: 0.08),
                         ),
                       ),
                       child: Row(
@@ -292,7 +291,7 @@ class _AddToGroupScreenState extends State<AddToGroupScreen> {
                             height: 48,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(16),
-                              color: colorScheme.primary.withOpacity(0.12),
+                              color: colorScheme.primary.withValues(alpha: 0.12),
                             ),
                             child: Icon(
                               Icons.person_add_alt_1_rounded,
@@ -327,7 +326,7 @@ class _AddToGroupScreenState extends State<AddToGroupScreen> {
                 'Friends on Splittr',
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: theme.textTheme.bodySmall?.color?.withOpacity(0.65),
+                  color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.65),
                 ),
               ),
             );
@@ -392,12 +391,12 @@ class _AddToGroupScreenState extends State<AddToGroupScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(22),
                 color: _selected[index]
-                    ? colorScheme.primary.withOpacity(0.08)
-                    : colorScheme.surface.withOpacity(0.88),
+                    ? colorScheme.primary.withValues(alpha: 0.08)
+                    : colorScheme.surface.withValues(alpha: 0.88),
                 border: Border.all(
                   color: _selected[index]
-                      ? colorScheme.primary.withOpacity(0.28)
-                      : colorScheme.primary.withOpacity(0.05),
+                      ? colorScheme.primary.withValues(alpha: 0.28)
+                      : colorScheme.primary.withValues(alpha: 0.05),
                 ),
               ),
               child: Opacity(
@@ -433,7 +432,7 @@ class _AddToGroupScreenState extends State<AddToGroupScreen> {
                                 'Already in group',
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.textTheme.bodySmall?.color
-                                      ?.withOpacity(0.55),
+                                      ?.withValues(alpha: 0.55),
                                 ),
                               ),
                             ),

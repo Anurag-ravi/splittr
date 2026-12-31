@@ -110,21 +110,21 @@ class SettleUpScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(26),
 
                                 // GLASS EFFECT
-                                color: colorScheme.surface.withOpacity(
+                                color: colorScheme.surface.withValues(alpha: 
                                   theme.brightness == Brightness.dark
                                       ? 0.90
                                       : 0.96,
                                 ),
 
                                 border: Border.all(
-                                  color: colorScheme.primary.withOpacity(
+                                  color: colorScheme.primary.withValues(alpha: 
                                     0.10,
                                   ),
                                 ),
 
                                 boxShadow: [
                                   BoxShadow(
-                                    color: colorScheme.primary.withOpacity(
+                                    color: colorScheme.primary.withValues(alpha: 
                                       theme.brightness == Brightness.dark
                                           ? 0.10
                                           : 0.04,
@@ -134,7 +134,7 @@ class SettleUpScreen extends StatelessWidget {
                                     offset: const Offset(0, 12),
                                   ),
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(
+                                    color: Colors.black.withValues(alpha: 
                                       theme.brightness == Brightness.dark
                                           ? 0.18
                                           : 0.04,
@@ -215,7 +215,7 @@ class SettleUpScreen extends StatelessWidget {
                                               ?.copyWith(
                                             color: theme
                                                 .textTheme.bodyMedium?.color
-                                                ?.withOpacity(0.72),
+                                                ?.withValues(alpha: 0.72),
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
@@ -242,7 +242,7 @@ class SettleUpScreen extends StatelessWidget {
                                           end: Alignment.bottomRight,
                                           colors: [
                                             colorScheme.primary,
-                                            colorScheme.primary.withOpacity(
+                                            colorScheme.primary.withValues(alpha: 
                                               0.88,
                                             ),
                                           ],
@@ -302,12 +302,12 @@ class SettleUpScreen extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),
@@ -345,7 +345,7 @@ class SettleUpScreen extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    colorScheme.primary.withOpacity(0.18),
+                    colorScheme.primary.withValues(alpha: 0.18),
                     Colors.transparent,
                   ],
                 ),
@@ -369,7 +369,7 @@ class SettleUpScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge?.copyWith(
                 height: 1.5,
-                color: theme.textTheme.bodyMedium?.color?.withOpacity(0.68),
+                color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.68),
               ),
             ),
           ],

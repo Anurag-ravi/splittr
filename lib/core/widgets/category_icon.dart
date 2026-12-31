@@ -159,7 +159,7 @@ class CategoryIcon extends StatelessWidget {
     // TRIP
     if (entityType == 'trip') {
       return (
-        bg: primary.withOpacity(0.14),
+        bg: primary.withValues(alpha: 0.14),
         fg: primary,
       );
     }
@@ -275,7 +275,7 @@ class CategoryIcon extends StatelessWidget {
 
       default:
         return (
-          bg: primary.withOpacity(0.14),
+          bg: primary.withValues(alpha: 0.14),
           fg: primary,
         );
     }

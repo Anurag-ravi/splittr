@@ -6,13 +6,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:splittr/core/constants/app_constants.dart';
+import 'package:splittr/core/navigation/navigator_key.dart';
 import 'package:splittr/core/network/http_client.dart';
+import 'package:splittr/core/network/session_guard.dart';
+import 'package:splittr/core/providers/current_user_provider.dart';
 import 'package:splittr/core/providers/shared_preferences_provider.dart';
 import 'package:splittr/core/providers/theme_provider.dart';
 import 'package:splittr/core/theme/app_theme.dart';
@@ -34,8 +36,6 @@ import 'package:splittr/core/services/home_widget_service.dart';
 import 'package:splittr/core/storage/hive_boxes.dart';
 import 'package:splittr/features/expenses/presentation/screens/add_expense_screen.dart';
 import 'package:splittr/shared/services/activity_navigator.dart';
-
-final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   debugPrint('Background FCM message: ${message.messageId}');
@@ -143,9 +143,13 @@ class SplittrApp extends ConsumerStatefulWidget {
 }
 
 class _SplittrAppState extends ConsumerState<SplittrApp> {
+  static const _maxContacts = 5000;
+
   @override
   void initState() {
     super.initState();
+    SessionGuard.onExpired =
+        () => ref.read(currentUserProvider.notifier).state = null;
     _fetchContacts();
     _setupFcmHandlers();
     _setupHomeWidget();
@@ -196,15 +200,19 @@ class _SplittrAppState extends ConsumerState<SplittrApp> {
     }
     final contacts =
         await FlutterContacts.getAll(properties: {ContactProperty.phone});
-    final numbers = <String>[];
+    // The server only accepts plain digits and at most [_maxContacts] numbers.
+    final numbers = <String>{};
     for (final c in contacts) {
       for (final p in c.phones) {
-        String num = p.number.replaceAll(' ', '');
+        String num = p.number.replaceAll(RegExp(r'\D'), '');
         if (num.length > 10) num = num.substring(num.length - 10);
-        numbers.add(num);
+        if (num.length >= 4) numbers.add(num);
       }
     }
-    widget.prefs.setString(AppConstants.prefKeyNumbers, jsonEncode(numbers));
+    widget.prefs.setString(
+      AppConstants.prefKeyNumbers,
+      jsonEncode(numbers.take(_maxContacts).toList()),
+    );
   }
 
   Widget get _home {

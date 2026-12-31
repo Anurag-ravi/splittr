@@ -131,15 +131,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                         ],
                                 ),
                                 border: Border.all(
-                                  color: colorScheme.primary.withOpacity(
+                                  color: colorScheme.primary.withValues(alpha: 
                                     isDark ? 0.08 : 0.06,
                                   ),
                                 ),
                                 boxShadow: [
                                   BoxShadow(
                                     color: isDark
-                                        ? Colors.black.withOpacity(0.22)
-                                        : Colors.black.withOpacity(0.06),
+                                        ? Colors.black.withValues(alpha: 0.22)
+                                        : Colors.black.withValues(alpha: 0.06),
                                     blurRadius: 40,
                                     offset: const Offset(0, 20),
                                   ),
@@ -177,7 +177,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             height: 1.6,
                             fontWeight: FontWeight.w500,
                             color: theme.textTheme.bodyMedium?.color
-                                ?.withOpacity(0.72),
+                                ?.withValues(alpha: 0.72),
                           ),
                         ),
                       ),
@@ -207,7 +207,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       boxShadow: active
                           ? [
                               BoxShadow(
-                                color: colorScheme.primary.withOpacity(
+                                color: colorScheme.primary.withValues(alpha: 
                                   0.4,
                                 ),
                                 blurRadius: 14,
@@ -308,11 +308,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             Theme.of(context)
                                 .colorScheme
                                 .primary
-                                .withOpacity(0.22),
+                                .withValues(alpha: 0.22),
                             Theme.of(context)
                                 .colorScheme
                                 .primary
-                                .withOpacity(0.06),
+                                .withValues(alpha: 0.06),
                           ],
                         ),
                       ),
@@ -496,7 +496,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             ),
                           ),
                           SizedBox(height: h / 100),
-                          Text('Settlement'),
+                          const Text('Settlement'),
                         ],
                       ),
                     ),
@@ -553,7 +553,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                   Theme.of(context)
                                       .colorScheme
                                       .primary
-                                      .withOpacity(0.2),
+                                      .withValues(alpha: 0.2),
                                   Colors.transparent,
                                 ],
                               ),
@@ -570,11 +570,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _Legend(label: 'Food'),
+                            const _Legend(label: 'Food'),
                             SizedBox(height: h / 65),
-                            _Legend(label: 'Travel'),
+                            const _Legend(label: 'Travel'),
                             SizedBox(height: h / 65),
-                            _Legend(label: 'Hotel'),
+                            const _Legend(label: 'Hotel'),
                           ],
                         ),
                       ],
@@ -686,7 +686,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
                       colors: [
-                        Theme.of(context).colorScheme.primary.withOpacity(
+                        Theme.of(context).colorScheme.primary.withValues(alpha: 
                               Theme.of(context).brightness == Brightness.dark
                                   ? 0.28
                                   : 0.16,
@@ -700,7 +700,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       color: Theme.of(context)
                           .colorScheme
                           .primary
-                          .withOpacity(0.2),
+                          .withValues(alpha: 0.2),
                     ),
                   ),
                   child: Icon(Icons.shield_rounded,
@@ -737,7 +737,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final h = MediaQuery.of(context).size.height;
-    final w = MediaQuery.of(context).size.width;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(28),
@@ -751,18 +750,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(28),
             color: isDark
-                ? Colors.white.withOpacity(0.06)
-                : Colors.white.withOpacity(0.72),
+                ? Colors.white.withValues(alpha: 0.06)
+                : Colors.white.withValues(alpha: 0.72),
             border: Border.all(
               color: isDark
-                  ? Colors.white.withOpacity(0.08)
-                  : Colors.black.withOpacity(0.05),
+                  ? Colors.white.withValues(alpha: 0.08)
+                  : Colors.black.withValues(alpha: 0.05),
             ),
             boxShadow: isDark
                 ? null
                 : [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.04),
+                      color: Colors.black.withValues(alpha: 0.04),
                       blurRadius: 18,
                       offset: const Offset(0, 8),
                     ),
@@ -789,7 +788,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             height: h / 20,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              color: color.withOpacity(0.18),
+              color: color.withValues(alpha: 0.18),
             ),
             child: Icon(
               Icons.receipt,
@@ -885,7 +884,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             height: h / 20,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.14),
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.14),
             ),
             child: Icon(
               Icons.receipt_long_rounded,
@@ -959,8 +958,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         color: Theme.of(context).colorScheme.surface,
         border: Border.all(
           color: isDark
-              ? Colors.white.withOpacity(0.08)
-              : Colors.black.withOpacity(0.05),
+              ? Colors.white.withValues(alpha: 0.08)
+              : Colors.black.withValues(alpha: 0.05),
         ),
       ),
       child: Text(
@@ -982,7 +981,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         shape: BoxShape.circle,
         gradient: RadialGradient(
           colors: [
-            Theme.of(context).colorScheme.primary.withOpacity(
+            Theme.of(context).colorScheme.primary.withValues(alpha: 
                   isDark ? 0.18 : 0.10,
                 ),
             Colors.transparent,
@@ -1049,7 +1048,7 @@ class _NetworkLinesPainter extends CustomPainter {
     );
 
     final paint = Paint()
-      ..color = Theme.of(context).colorScheme.primary.withOpacity(0.2)
+      ..color = Theme.of(context).colorScheme.primary.withValues(alpha: 0.2)
       ..strokeWidth = 1.4
       ..style = PaintingStyle.stroke;
 

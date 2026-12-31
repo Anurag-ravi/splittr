@@ -24,7 +24,7 @@ class PaymentRepositoryImpl implements IPaymentRepository {
         toMemberId: toMemberId,
         amount: amount,
         tripId: tripId,
-        created: '${created.toIso8601String()}',
+        created: created.toIso8601String(),
       );
       return ok(model.toEntity());
     } on ServerException catch (e) {
@@ -46,7 +46,7 @@ class PaymentRepositoryImpl implements IPaymentRepository {
       final model = await _remote.updatePayment(
         paymentId: paymentId,
         amount: amount,
-        created: '${created.toIso8601String()}',
+        created: created.toIso8601String(),
       );
       return ok(model.toEntity());
     } on ServerException catch (e) {

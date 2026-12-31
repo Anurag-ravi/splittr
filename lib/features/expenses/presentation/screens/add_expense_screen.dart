@@ -480,7 +480,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                         end: Alignment.bottomRight,
                                         colors: [
                                           colorScheme.primary,
-                                          colorScheme.primary.withOpacity(
+                                          colorScheme.primary.withValues(alpha: 
                                             0.88,
                                           ),
                                         ],
@@ -519,7 +519,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                 'With:',
                                 style: theme.textTheme.bodyLarge?.copyWith(
                                   color: theme.textTheme.bodyMedium?.color
-                                      ?.withOpacity(
+                                      ?.withValues(alpha: 
                                     0.68,
                                   ),
                                 ),
@@ -537,11 +537,11 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                     borderRadius: BorderRadius.circular(
                                       18,
                                     ),
-                                    color: colorScheme.surface.withOpacity(
+                                    color: colorScheme.surface.withValues(alpha: 
                                       0.72,
                                     ),
                                     border: Border.all(
-                                      color: colorScheme.primary.withOpacity(
+                                      color: colorScheme.primary.withValues(alpha: 
                                         0.08,
                                       ),
                                     ),
@@ -563,11 +563,11 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                     borderRadius: BorderRadius.circular(
                                       18,
                                     ),
-                                    color: colorScheme.surface.withOpacity(
+                                    color: colorScheme.surface.withValues(alpha: 
                                       0.72,
                                     ),
                                     border: Border.all(
-                                      color: colorScheme.primary.withOpacity(
+                                      color: colorScheme.primary.withValues(alpha: 
                                         0.08,
                                       ),
                                     ),
@@ -595,7 +595,9 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                         .toList(),
                                     onChanged: (tripId) {
                                       if (tripId == null ||
-                                          tripId == _selectedTrip.id) return;
+                                          tripId == _selectedTrip.id) {
+                                        return;
+                                      }
                                       final newTrip = HiveBoxes.trips.values
                                           .firstWhere((t) => t.id == tripId);
                                       setState(() {
@@ -631,13 +633,13 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                 borderRadius: BorderRadius.circular(
                                   28,
                                 ),
-                                color: colorScheme.surface.withOpacity(
+                                color: colorScheme.surface.withValues(alpha: 
                                   theme.brightness == Brightness.dark
                                       ? 0.92
                                       : 0.97,
                                 ),
                                 border: Border.all(
-                                  color: colorScheme.primary.withOpacity(
+                                  color: colorScheme.primary.withValues(alpha: 
                                     0.10,
                                   ),
                                 ),
@@ -663,17 +665,17 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                               begin: Alignment.topLeft,
                                               end: Alignment.bottomRight,
                                               colors: [
-                                                colorScheme.primary.withOpacity(
+                                                colorScheme.primary.withValues(alpha: 
                                                   0.18,
                                                 ),
-                                                colorScheme.primary.withOpacity(
+                                                colorScheme.primary.withValues(alpha: 
                                                   0.05,
                                                 ),
                                               ],
                                             ),
                                             border: Border.all(
                                               color: colorScheme.primary
-                                                  .withOpacity(
+                                                  .withValues(alpha: 
                                                 0.10,
                                               ),
                                             ),
@@ -714,7 +716,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                                 ?.copyWith(
                                               color: theme
                                                   .textTheme.bodyMedium?.color
-                                                  ?.withOpacity(
+                                                  ?.withValues(alpha: 
                                                 0.34,
                                               ),
                                             ),
@@ -741,11 +743,11 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                       borderRadius: BorderRadius.circular(
                                         18,
                                       ),
-                                      color: colorScheme.surface.withOpacity(
+                                      color: colorScheme.surface.withValues(alpha: 
                                         0.72,
                                       ),
                                       border: Border.all(
-                                        color: colorScheme.primary.withOpacity(
+                                        color: colorScheme.primary.withValues(alpha: 
                                           0.08,
                                         ),
                                       ),
@@ -760,7 +762,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                               14,
                                             ),
                                             color:
-                                                colorScheme.primary.withOpacity(
+                                                colorScheme.primary.withValues(alpha: 
                                               0.10,
                                             ),
                                           ),
@@ -809,7 +811,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                                                   ?.copyWith(
                                                 color: theme
                                                     .textTheme.bodyMedium?.color
-                                                    ?.withOpacity(
+                                                    ?.withValues(alpha: 
                                                   0.28,
                                                 ),
                                                 fontWeight: FontWeight.w700,
@@ -980,9 +982,9 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
           borderRadius: BorderRadius.circular(
             22,
           ),
-          color: colorScheme.surface.withOpacity(0.72),
+          color: colorScheme.surface.withValues(alpha: 0.72),
           border: Border.all(
-            color: colorScheme.primary.withOpacity(0.08),
+            color: colorScheme.primary.withValues(alpha: 0.08),
           ),
         ),
         child: Row(
@@ -994,7 +996,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                 borderRadius: BorderRadius.circular(
                   14,
                 ),
-                color: colorScheme.primary.withOpacity(0.10),
+                color: colorScheme.primary.withValues(alpha: 0.10),
               ),
               child: Icon(
                 icon,
@@ -1010,7 +1012,7 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
                   Text(
                     title,
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                      color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                         0.66,
                       ),
                     ),
@@ -1056,9 +1058,9 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
           borderRadius: BorderRadius.circular(
             22,
           ),
-          color: colorScheme.surface.withOpacity(0.72),
+          color: colorScheme.surface.withValues(alpha: 0.72),
           border: Border.all(
-            color: colorScheme.primary.withOpacity(0.08),
+            color: colorScheme.primary.withValues(alpha: 0.08),
           ),
         ),
         child: Row(
@@ -1108,12 +1110,12 @@ class _AddExpenseScreenState extends ConsumerState<AddExpenseScreen> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(0.72),
+              color: colorScheme.surface.withValues(alpha: 0.72),
               borderRadius: BorderRadius.circular(
                 16,
               ),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(0.08),
+                color: colorScheme.primary.withValues(alpha: 0.08),
               ),
             ),
             child: Icon(

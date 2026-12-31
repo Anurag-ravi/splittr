@@ -10,42 +10,6 @@ class AuthNotifier extends AsyncNotifier<AuthResult?> {
   @override
   Future<AuthResult?> build() async => null;
 
-  // ── OTP ──────────────────────────────────────────────────────────────────
-
-  Future<void> sendOtp(String email) async {
-    state = const AsyncLoading();
-    final result = await ref.read(requestOtpUseCaseProvider).call(email);
-    state = result.when(
-      success: (hash) =>
-          AsyncData(AuthOtpSentResult(email: email, hash: hash)),
-      onFailure: (f) => AsyncError(f.message, StackTrace.current),
-    );
-  }
-
-  Future<void> verifyOtp({
-    required String email,
-    required String otp,
-    required String hash,
-  }) async {
-    state = const AsyncLoading();
-    final result = await ref
-        .read(verifyOtpUseCaseProvider)
-        .call(email: email, otp: otp, hash: hash);
-    state = result.when(
-      success: (r) => AsyncData(
-        r.isNewUser
-            ? AuthNewUserResult(email: email)
-            : AuthExistingUserResult(user: r.user),
-      ),
-      onFailure: (f) => AsyncError(f.message, StackTrace.current),
-    );
-    if (state.hasValue && state.value is AuthExistingUserResult) {
-      ref.read(currentUserProvider.notifier).state =
-          (state.value as AuthExistingUserResult).user;
-      await _fetchAllTrips();
-    }
-  }
-
   // ── Google OAuth ──────────────────────────────────────────────────────────
 
   Future<void> googleSignIn() async {
@@ -104,14 +68,12 @@ class AuthNotifier extends AsyncNotifier<AuthResult?> {
     required String name,
     required String countryCode,
     required String phone,
-    required String upiId,
   }) async {
     state = const AsyncLoading();
     final result = await ref.read(registerUseCaseProvider).call(
           name: name,
           countryCode: countryCode,
           phone: phone,
-          upiId: upiId,
         );
     if (result.isFailure) {
       final f = result.failure;

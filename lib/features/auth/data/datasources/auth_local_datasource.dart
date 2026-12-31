@@ -10,6 +10,8 @@ abstract interface class IAuthLocalDatasource {
     required bool registeredNow,
     required String email,
   });
+  /// Marks the profile as complete without touching the stored token.
+  Future<void> markRegistered({required String email});
   Future<void> saveUser(UserModel user);
   Future<void> clearSession();
   UserModel? getUser();
@@ -30,6 +32,12 @@ class AuthLocalDatasource implements IAuthLocalDatasource {
   }) async {
     await _prefs.setString(AppConstants.prefKeyToken, token);
     await _prefs.setBool(AppConstants.prefKeyRegisteredNow, registeredNow);
+    await _prefs.setString(AppConstants.prefKeyEmail, email);
+  }
+
+  @override
+  Future<void> markRegistered({required String email}) async {
+    await _prefs.setBool(AppConstants.prefKeyRegisteredNow, false);
     await _prefs.setString(AppConstants.prefKeyEmail, email);
   }
 

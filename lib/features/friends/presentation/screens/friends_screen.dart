@@ -60,7 +60,7 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
                   borderRadius: BorderRadius.circular(100),
                   child: LinearProgressIndicator(
                     minHeight: 4,
-                    backgroundColor: colorScheme.primary.withOpacity(0.08),
+                    backgroundColor: colorScheme.primary.withValues(alpha: 0.08),
                     color: colorScheme.primary,
                   ),
                 ),
@@ -114,18 +114,18 @@ class _FriendTile extends StatelessWidget {
       child: Container(
         height: 96,
         decoration: BoxDecoration(
-          color: colorScheme.surface.withOpacity(
+          color: colorScheme.surface.withValues(alpha: 
             theme.brightness == Brightness.dark ? 0.88 : 0.96,
           ),
           borderRadius: BorderRadius.circular(28),
           border: Border.all(
-            color: colorScheme.primary.withOpacity(
+            color: colorScheme.primary.withValues(alpha: 
               theme.brightness == Brightness.dark ? 0.10 : 0.06,
             ),
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(
+              color: Colors.black.withValues(alpha: 
                 theme.brightness == Brightness.dark ? 0.16 : 0.04,
               ),
               blurRadius: 24,
@@ -143,7 +143,7 @@ class _FriendTile extends StatelessWidget {
               Container(
                 width: 66,
                 height: 66,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   color: Colors.transparent,
                 ),
@@ -172,7 +172,7 @@ class _FriendTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.textTheme.bodyMedium?.color
-                            ?.withOpacity(0.68),
+                            ?.withValues(alpha: 0.68),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -181,7 +181,7 @@ class _FriendTile extends StatelessWidget {
                       '${friend.countryCode} ${friend.phone}',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color:
-                            theme.textTheme.bodySmall?.color?.withOpacity(0.58),
+                            theme.textTheme.bodySmall?.color?.withValues(alpha: 0.58),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -221,7 +221,7 @@ class _EmptyState extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      colorScheme.primary.withOpacity(0.16),
+                      colorScheme.primary.withValues(alpha: 0.16),
                       Colors.transparent,
                     ],
                   ),
@@ -246,7 +246,7 @@ class _EmptyState extends StatelessWidget {
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge?.copyWith(
                 height: 1.7,
-                color: theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
               ),
             ),
           ],

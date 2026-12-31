@@ -256,8 +256,6 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
 
     final expense = widget.expense;
 
-    final totalPaid = expense.amount;
-
     return Stack(
       children: [
         Opacity(
@@ -366,19 +364,19 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(28),
-                              color: colorScheme.surface.withOpacity(
+                              color: colorScheme.surface.withValues(alpha: 
                                 theme.brightness == Brightness.dark
                                     ? 0.92
                                     : 0.97,
                               ),
                               border: Border.all(
-                                color: colorScheme.primary.withOpacity(
+                                color: colorScheme.primary.withValues(alpha: 
                                   0.10,
                                 ),
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: colorScheme.primary.withOpacity(
+                                  color: colorScheme.primary.withValues(alpha: 
                                     0.08,
                                   ),
                                   blurRadius: 28,
@@ -409,17 +407,17 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                           begin: Alignment.topLeft,
                                           end: Alignment.bottomRight,
                                           colors: [
-                                            colorScheme.primary.withOpacity(
+                                            colorScheme.primary.withValues(alpha: 
                                               0.18,
                                             ),
-                                            colorScheme.primary.withOpacity(
+                                            colorScheme.primary.withValues(alpha: 
                                               0.05,
                                             ),
                                           ],
                                         ),
                                         border: Border.all(
                                           color:
-                                              colorScheme.primary.withOpacity(
+                                              colorScheme.primary.withValues(alpha: 
                                             0.10,
                                           ),
                                         ),
@@ -461,7 +459,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                                     ?.copyWith(
                                                   color: theme.textTheme
                                                       .bodyMedium?.color
-                                                      ?.withOpacity(
+                                                      ?.withValues(alpha: 
                                                     0.66,
                                                   ),
                                                 ),
@@ -531,14 +529,14 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                                 22,
                                               ),
                                               color: colorScheme.surface
-                                                  .withOpacity(
+                                                  .withValues(alpha: 
                                                 0.68,
                                               ),
                                               border: Border.all(
                                                 color: (isPaid
                                                         ? colorScheme.primary
                                                         : AppColors.amber)
-                                                    .withOpacity(
+                                                    .withValues(alpha: 
                                                   0.08,
                                                 ),
                                               ),
@@ -598,7 +596,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                                           height: 1.5,
                                                           color: theme.textTheme
                                                               .bodyMedium?.color
-                                                              ?.withOpacity(
+                                                              ?.withValues(alpha: 
                                                             0.72,
                                                           ),
                                                         ),
@@ -630,7 +628,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                 'Activity',
                                 style: theme.textTheme.titleSmall?.copyWith(
                                   color: theme.textTheme.bodyMedium?.color
-                                      ?.withOpacity(
+                                      ?.withValues(alpha: 
                                     0.68,
                                   ),
                                   fontWeight: FontWeight.w700,
@@ -639,7 +637,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Divider(
-                                  color: colorScheme.outline.withOpacity(
+                                  color: colorScheme.outline.withValues(alpha: 
                                     0.16,
                                   ),
                                 ),
@@ -660,9 +658,9 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                 borderRadius: BorderRadius.circular(
                                   24,
                                 ),
-                                color: colorScheme.surface.withOpacity(0.72),
+                                color: colorScheme.surface.withValues(alpha: 0.72),
                                 border: Border.all(
-                                  color: colorScheme.primary.withOpacity(0.06),
+                                  color: colorScheme.primary.withValues(alpha: 0.06),
                                 ),
                               ),
                               child: Column(
@@ -670,7 +668,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                   Icon(
                                     Icons.chat_bubble_outline_rounded,
                                     size: 32,
-                                    color: colorScheme.primary.withOpacity(0.7),
+                                    color: colorScheme.primary.withValues(alpha: 0.7),
                                   ),
                                   const SizedBox(height: 10),
                                   Text(
@@ -686,7 +684,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                                     textAlign: TextAlign.center,
                                     style: theme.textTheme.bodyMedium?.copyWith(
                                       color: theme.textTheme.bodyMedium?.color
-                                          ?.withOpacity(
+                                          ?.withValues(alpha: 
                                         0.68,
                                       ),
                                       height: 1.5,
@@ -775,14 +773,14 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                   24,
                 ),
                 decoration: BoxDecoration(
-                  color: colorScheme.surface.withOpacity(
+                  color: colorScheme.surface.withValues(alpha: 
                     0.96,
                   ),
                   borderRadius: BorderRadius.circular(
                     30,
                   ),
                   border: Border.all(
-                    color: colorScheme.error.withOpacity(
+                    color: colorScheme.error.withValues(alpha: 
                       0.10,
                     ),
                   ),
@@ -795,7 +793,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                       height: 74,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: colorScheme.error.withOpacity(
+                        color: colorScheme.error.withValues(alpha: 
                           0.10,
                         ),
                       ),
@@ -821,7 +819,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                       'This action cannot be undone.',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                           0.68,
                         ),
                         height: 1.5,
@@ -905,10 +903,10 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
         20,
       ),
       decoration: BoxDecoration(
-        color: colorScheme.surface.withOpacity(0.94),
+        color: colorScheme.surface.withValues(alpha: 0.94),
         border: Border(
           top: BorderSide(
-            color: colorScheme.primary.withOpacity(0.08),
+            color: colorScheme.primary.withValues(alpha: 0.08),
           ),
         ),
       ),
@@ -920,11 +918,11 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                 borderRadius: BorderRadius.circular(
                   22,
                 ),
-                color: colorScheme.surface.withOpacity(
+                color: colorScheme.surface.withValues(alpha: 
                   0.72,
                 ),
                 border: Border.all(
-                  color: colorScheme.primary.withOpacity(
+                  color: colorScheme.primary.withValues(alpha: 
                     0.06,
                   ),
                 ),
@@ -937,7 +935,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                 decoration: InputDecoration(
                   hintText: 'Add a comment...',
                   hintStyle: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.textTheme.bodyMedium?.color?.withOpacity(
+                    color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 
                       0.42,
                     ),
                   ),
@@ -986,7 +984,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
                           end: Alignment.bottomRight,
                           colors: [
                             colorScheme.primary,
-                            colorScheme.primary.withOpacity(
+                            colorScheme.primary.withValues(alpha: 
                               0.88,
                             ),
                           ],
@@ -1027,131 +1025,7 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
     );
   }
 
-  // =========================
-  // SECTION TITLE
-  // =========================
 
-  Widget _sectionTitle(
-    BuildContext context,
-    String title,
-  ) {
-    final theme = Theme.of(context);
-
-    return Text(
-      title,
-      style: theme.textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-    );
-  }
-
-  // =========================
-  // PERSON CARD
-  // =========================
-
-  Widget _personAmountCard(
-    BuildContext context, {
-    required String name,
-    required double amount,
-    required String subtitle,
-    required String profileId,
-    required Color color,
-  }) {
-    final theme = Theme.of(context);
-
-    final colorScheme = theme.colorScheme;
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(
-          24,
-        ),
-        color: colorScheme.surface.withOpacity(0.72),
-        border: Border.all(
-          color: color.withOpacity(
-            0.08,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 62,
-            height: 62,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(
-                22,
-              ),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  color.withOpacity(
-                    0.18,
-                  ),
-                  color.withOpacity(
-                    0.05,
-                  ),
-                ],
-              ),
-              border: Border.all(
-                color: color.withOpacity(
-                  0.10,
-                ),
-              ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(
-                7,
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(
-                  18,
-                ),
-                child: ProfileImage(
-                  id: profileId,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(
-                  height: 4,
-                ),
-                Text(
-                  subtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.textTheme.bodyMedium?.color?.withOpacity(
-                      0.66,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          Text(
-            '₹${amount.toStringAsFixed(2)}',
-            style: theme.textTheme.titleMedium?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   // =========================
   // TOP ACTION BUTTON
@@ -1182,14 +1056,14 @@ class _ExpenseScreenState extends ConsumerState<ExpenseScreen> {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: colorScheme.surface.withOpacity(
+              color: colorScheme.surface.withValues(alpha: 
                 0.72,
               ),
               borderRadius: BorderRadius.circular(
                 16,
               ),
               border: Border.all(
-                color: colorScheme.primary.withOpacity(
+                color: colorScheme.primary.withValues(alpha: 
                   0.08,
                 ),
               ),

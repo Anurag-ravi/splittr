@@ -1,11 +1,8 @@
 // home_screen.dart
 
-import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:http/http.dart' as http;
 import 'package:splittr/core/constants/app_constants.dart';
 import 'package:splittr/core/providers/current_user_provider.dart';
 import 'package:splittr/core/providers/shared_preferences_provider.dart';
@@ -22,7 +19,6 @@ import 'package:splittr/features/groups/presentation/screens/join_group_screen.d
 import 'package:splittr/features/profile/presentation/screens/profile_screen.dart';
 import 'package:splittr/shared/widgets/neon_glow.dart';
 import 'package:splittr/shared/services/in_app_update_service.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({
@@ -178,7 +174,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(
+              color: Colors.black.withValues(alpha: 
                 theme.brightness == Brightness.dark ? 0.18 : 0.04,
               ),
               blurRadius: 24,
@@ -280,7 +276,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               size: 28,
               color: selected
                   ? colorScheme.primary
-                  : theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                  : theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
             ),
             const SizedBox(height: 6),
             Text(
@@ -289,7 +285,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 fontWeight: FontWeight.w600,
                 color: selected
                     ? colorScheme.primary
-                    : theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                    : theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
               ),
             ),
           ],
@@ -321,7 +317,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     size: 28,
                     color: selected
                         ? colorScheme.primary
-                        : theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                        : theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                   )
                 : AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
@@ -350,7 +346,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 fontWeight: FontWeight.w600,
                 color: selected
                     ? colorScheme.primary
-                    : theme.textTheme.bodyMedium?.color?.withOpacity(0.7),
+                    : theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
               ),
             ),
           ],

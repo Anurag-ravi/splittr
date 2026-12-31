@@ -10,8 +10,7 @@ class UpdateProfileUseCase {
     required String name,
     required String countryCode,
     required String phone,
-    required String upiId,
   }) =>
       _repo.updateProfile(
-          name: name, countryCode: countryCode, phone: phone, upiId: upiId);
+          name: name, countryCode: countryCode, phone: phone);
 }
